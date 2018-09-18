@@ -1,46 +1,124 @@
-Using the REST API for trading, assets inquiry and other operations, one needs to apply for an apikey first.
+## REST API Signature
+Apikey is required before using REST API to trade and view assets. 
 
-Speed limit policy: API requests 6 times per second.
+Limited speed strategy: api request 30 times/5 seconds
 
-### Apply for an apikey ###
-* Log in https://www.bibox.com/
-* Personal center -> API management
-* Generate key and secret according to the prompt, and please keep them confidential
+### Apply for apikey
+* log in https://www.bibox.com/
+* Accnount information -> API
+* apikey and secret are generated according to the instruction, please keep it carefully
 
-### Set the apikey operation permissions ###
+### Set apikey operating authorization
 
-* Log in https://www.bibox.com/
-* Personal center -> API management ->Settings
-* Set the apikey operation permissions
+* log in https://www.bibox.com/
+* Accnount information -> API -> Edit
+* set apikey authorization
 
-### Apply the apikey ###
-* Construct the request parameters
+### Use apikey
+#### Legal request structure
+
+Based on the consideration of safety, all API request must be calculated by signature algorithm except market api. A legel request has the following components   
+
+* **APIKEY**  the apikey you applied。
+
+* **Request Method Body** is the `cmds` in request structure, REST API supports a batch of request, which means `cmds` can contain multiple mthod bodies, each represents an independent API request, every method has a group of required parameters and optional parameters used for defining API. The parameters and their meanings can be viewed in the description of each method. 
+
+* **Signature Method** the hash-based protocol of calculating signatures by users, HmacSHA256 is applied here. 
+
+* **Signature** the value calculated by signature is used for ensuring that the signature is valid and not tampered. Please be noted: Signature means **signing the value of cmds after formatting!**
+
+Example
 ```
-PATH: apipath
-METHOD: POST
-PARAMS:
 {
-	"cmds": "[{\"cmd\":\"user/userInfo\",\"body\":{}}]",
-	"apikey":"52135958969bedca0809ac10b9caba758022b0a6",
+	"cmds": "[{\"cmd\":\"transfer/assets\",\"body\":{\"select\":1}}]",
+	"apikey":"5213595xxxxedca0809axxxxxaba7580xxxxxa6",
+	"sign":"6a21e39e3f68b6fc2227c4074c7e6a6c" //The result of signing cmds by your apisecret
+}
+```
+
+#### Sign Steps
+API request can be tempered at great risk while it is sent through the Internet. To ensure that the request is not tempered, we will require users to sign in every request (except market API) for verifying the authticity of parameters or the values of parameters.
+
+1. Establish a standard for requests of calculating signatures
+because when using HMAC to calculate signature, total different results will be achieved as different contents are calculated. So before calculating signatures, please make a standard. Examples of the request of viewing asset detail will be given as follows. 
+```
+{
+    "cmds":[
+        {
+            "cmd":"transfer/assets",
+            "body":{
+                "select":1
+            }
+        }
+    ],
+    "apikey":"",
+    "sign":""
+}
+```
+
+2. formatting `cmds`
+```
+{
+	"cmds": "[{\"cmd\":\"transfer/assets\",\"body\":{\"select\":1}}]", //javascript: formatting with JSON.stringify()
+	"apikey":"",
+	"sign":""
+}
+```
+3. Fill in with the `apikey` you applied
+```
+{
+	"cmds": "[{\"cmd\":\"transfer/assets\",\"body\":{\"select\":1}}]",
+	"apikey":"5213595xxxxedca0809axxxxxaba7580xxxxxa6",
+	"sign":""
+}
+```
+4. Use the apisecret you applied to sign `cmds`
+```
+{
+	"cmds": "[{\"cmd\":\"transfer/assets\",\"body\":{\"select\":1}}]",
+	"apikey":"5213595xxxxedca0809axxxxxaba7580xxxxxa6",
 	"sign":"6a21e39e3f68b6fc2227c4074c7e6a6c"
 }
 ```
+
+Calculate signature, please introduces the following 2 parameters into hash function
+
+The character string needed to be calculated with signature
 ```
-Description:
-	apipath: api request path, for example, https://api.bibox.com/v1/user
-	cmds: the requested api parameters information
-		cmd: to request specific api path parameters, please see API_Reference
-		body: the corresponding parameters of CMD, please see API_Reference
-	apikey: system generated apikey
-	sign: the md5 encrypted result of cmds by secret is used as the sign
+"[{\"cmd\":\"transfer/assets\",\"body\":{\"select\":1}}]"
+```
+the apisecret needed to be signed
+```
+bxxxxxxxxf1236222xxxxxxxxx6d5d76d5xxxxxxxxx
+```
+Acquire the result of signature calculation 
+```
+6a21e39e3f68b6fc2227c4074c7e6a6c
 ```
 
-* Generate the sign
+
+the example of completed signature (nodejs implements)
 
 ```
-// node.js
-	var CryptoJS = require("crypto-js");
-	var secret = '7b58254791ada6c0194e6341953f862aff9a91b5';
-	var cmds = '[{"cmd":"user/userInfo","body":{}}]';
-	var sign = CryptoJS.HmacMD5(cmds, secret).toString();//6a21e39e3f68b6fc2227c4074c7e6a6c
+
+let CryptoJS = require("crypto-js");
+
+let param = [
+    {
+        "cmd": "transfer/assets",
+        "body": {
+            "select": 1
+        }
+    }
+];
+let body = {
+    "cmds": JSON.stringify(param), //formatting param
+    "apikey": "your apikey",
+    "sign": ""
+};
+
+let secret = "your secret";
+let sign = CryptoJS.HmacMD5(body.cmds, secret).toString();//sign cmds
+body.sign = sign;
+
 ```

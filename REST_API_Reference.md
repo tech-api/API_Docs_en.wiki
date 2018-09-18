@@ -1,46 +1,138 @@
-## Market Conditions Inquiry (apikey is not required)
-### Network Test
+
+
+> Important: For full request format, please refer to [API Request and Response Format](https://github.com/Biboxcom/API_Docs_en/wiki/REST_Request_Response), the following API interface description is not full. 
+
+## Market Quotation(apikey is not necessary)
+### Network testing
 * GET https://api.bibox.com/v1/public?cmd=ping
+* POST https://api.bibox.com/v1/public
+
+Request parameter
+
+| Name        | Necessary or not | Type   | Description | Default  | Value Range |
+| ----------- | ---------------- | ------ | ----------- | -------- | ----------- |
+
+POST request method: ping
+
+The description of return result
 ```
-Return Results:
+{
+    "result": {}, //Test succeed
+    "cmd":"ping"
+}
+```
+
+Example
+```
+// Request
+{
+    "cmd": "ping"
+    "body": {}
+}
+
+// Response
 {
     "result": {},
     "cmd":"ping"
 }
 ```
 
-### Trading Pairs Inquiry
+### View trading pair
 * GET https://api.bibox.com/v1/mdata?cmd=pairList
 * POST https://api.bibox.com/v1/mdata
-```
-Request Parameters:
-cmd: "api/pairList"
-body: {
-}
 
-Return Results:
+Request parameter
+
+| Name        | Necessary or not | Type   | Description | Default  | Value Range |
+| ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
+
+POST request method: api/pairList
+
+The description of return result
+```
 {
     "result":[
-        {"id":1,"pair":"BIX_BTC"},
-        {"id":2,"pair":"ETH_BTC"},
-        ...
+        {
+            "id":1,// pair id
+            "pair":"BIX_BTC" // pair symbol
+        },
+        {
+            "id":2,
+            "pair":"ETH_BTC"
+        }
     ],
     "cmd":"api/pairList"
 }
 ```
-### K Line Inquiry
-* GET https://api.bibox.com/v1/mdata?cmd=kline&pair=BIX_BTC&period=1min&size=10
-* POST https://api.bibox.com/v1/mdata
+Example
 ```
-Request Parameters:
-cmd: "api/kline"
-body: {
-    pair,       //Trading Pairs, for example, BIX_BTC
-    period,     //K line period, possible values ['1min', '3min', '5min', '15min', '30min', '1hour', '2hour', '4hour', '6hour', '12hour', 'day', 'week']
-    size,       //from 1 to 1000, as default-return 1000
+// Request
+{
+    "cmd": "api/pairList"
+    "body": {}
 }
 
-Return Results:
+// Response
+{
+    "result":[
+        {"id":1,"pair":"BIX_BTC"},
+        {"id":2,"pair":"ETH_BTC"}
+    ],
+    "cmd":"api/pairList"
+}
+```
+
+### View K line
+* GET https://api.bibox.com/v1/mdata?cmd=kline&pair=BIX_BTC&period=1min&size=10
+* POST https://api.bibox.com/v1/mdata
+
+Request parameter
+
+| Name        | Necessary or not | Type   | Description | Default  | Value Range |
+| ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
+| pair     | true  | string | Trading pair    |       | BIX_BTC, ETH_BTC, ... |
+| period     | true  | string | K line period    |       | '1min', '3min', '5min', '15min', '30min', '1hour', '2hour', '4hour', '6hour', '12hour', 'day', 'week' |
+| size     | false  | integer | how many   |   1000    | 1-1000 |
+
+POST request method: api/kline
+
+The description of return result
+```
+{
+    "result":[
+        {
+            "time":1512660420000, // Timestamp
+            "open":"0.00586568",  // Opening Price
+            "high":"0.00586568",  // The highest price
+            "low":"0.00586568",   // The lowest price
+            "close":"0.00586568", // Closing Price
+            "vol":"0"             // Trading Volume
+        },
+        {
+            "time":1512660480000,
+            "open":"0.00586568",
+            "high":"0.00586568",
+            "low":"0.00586568",
+            "close":"0.00586568",
+            "vol":"10"
+        }
+    ],
+    "cmd":"api/kline"
+}
+```
+Example
+```
+// Request
+{
+    "cmd": "api/kline"
+    "body": {
+        "pair": "BIX_BTC",
+        "period": "1min",
+        "size": 10
+    }
+}
+
+// Response
 {
     "result":[
         {
@@ -63,16 +155,51 @@ Return Results:
     "cmd":"api/kline"
 }
 ```
-### All Coins Market Quotes Inquiry
+
+### View the market quotation of all tokens
 * GET https://api.bibox.com/v1/mdata?cmd=marketAll
 * POST https://api.bibox.com/v1/mdata
+
+Request parameter
+
+| Name        | Necessary or not | Type   | Description | Default  | Value Range |
+| ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
+
+POST request method: api/marketAll
+
+The description of return result
 ```
-Request Parameters: 
-cmd: "api/marketAll"
-body: {
+{
+    "result":{
+        "id":4,
+        "coin_symbol":"BIX",            //Trading Token
+        "currency_symbol":"BTC",        //Pricing Token
+        "last":"0.00002704",            //24h the lastest price
+        "high":"0.00003480",            //24h the highest price
+        "low":"0.00001951",             //24h the lowest price
+        "change":"+0.00000715",         //24h price change
+        "percent":"+35.95%",            //24h price change percentage
+        "vol24H":"641954",              //24h Trading Volume
+        "amount":"16.55",               //24h Trading Amount
+        "last_cny":"1.84",              //The lastest price equivelant to CNY
+        "high_cny":"2.37",
+        "low_cny":"1.33",
+        "last_usd":"0.27",              //The lastest price equivalent to USD
+        "high_usd":"0.35",
+        "low_usd":"0.19"
+    },
+    "cmd":"api/marketAll"
+}
+```
+Example
+```
+// Request
+{
+    "cmd": "api/marketAll"
+    "body": {}
 }
 
-Return Results: 
+// Response
 {
     "result":[
         {
@@ -115,62 +242,111 @@ Return Results:
     "cmd":"api/marketAll"
 }
 ```
-### Single Coin Market Quotes Inquiry
+
+### View market quotation of a single token
 * GET https://api.bibox.com/v1/mdata?cmd=market&pair=BIX_BTC
 * POST https://api.bibox.com/v1/mdata
-```
-Request Parameters: 
-cmd: "api/market"
-body: {
-    pair,       //Trading Pairs, for example, BIX_BTC
-}
 
-Return Results: 
+Request parameter
+
+| Name        | Necessary or not | Type   | Description | Default  | Value Range |
+| ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
+| pair     | true  | string | Trading pair    |       | BIX_BTC, ETH_BTC, ... |
+
+
+POST request method: api/market
+
+The description of return result
+```
 {
     "result":{
         "id":4,
-        "coin_symbol":"BIX",            //Trading coin
-        "currency_symbol":"BTC",        //Pricing coin
-        "last":"0.00002704",            //Last price
-        "high":"0.00003480",
-        "low":"0.00001951",
-        "change":"+0.00000715",         //24h Change
-        "percent":"+35.95%",            //24h Change Rate
-        "vol24H":"641954",              //24h Volume
-        "amount":"16.55",               //24h Trade Value
-        "last_cny":"1.84",              //Last price (CNY)
+        "coin_symbol":"BIX",            //Trading Token
+        "currency_symbol":"BTC",        //Pricing Token
+        "last":"0.00002704",            //24h the lastest price
+        "high":"0.00003480",            //24h the highest price
+        "low":"0.00001951",             //24h the lowest price
+        "change":"+0.00000715",         //24h price change
+        "percent":"+35.95%",            //24h price change percentage
+        "vol24H":"641954",              //24h Trading Volume
+        "amount":"16.55",               //24h Trading Amount
+        "last_cny":"1.84",              //The lastest price equivelant to CNY
         "high_cny":"2.37",
         "low_cny":"1.33",
-        "last_usd":"0.27",              //Last price (USD)
+        "last_usd":"0.27",              //The lastest price equivalent to USD
         "high_usd":"0.35",
         "low_usd":"0.19"
     },
     "cmd":"api/market"
 }
 ```
-### Market Depth Inquiry
-* GET https://api.bibox.com/v1/mdata?cmd=depth&pair=BIX_BTC&size=10
-* POST https://api.bibox.com/v1/mdata
+Example
 ```
-Request Parameters: 
-cmd: "api/depth"
-body: {
-    pair,       //Trading Pairs, for example, BIX_BTC
-    size,       //from 1 to 200, as default-return 200
+// Request
+{
+    "cmd": "api/market"
+    "body": {
+        "pair": "BIX_BTC"
+    }
 }
 
-Return Results: 
+// Response
+{
+    "result":[
+        {
+            "id":4,
+            "coin_symbol":"BIX",
+            "currency_symbol":"BTC",
+            "last":"0.00002704",
+            "high":"0.00003480",
+            "low":"0.00001951",
+            "change":"+0.00000715",
+            "percent":"+35.95%",
+            "vol24H":"641954",
+            "amount":"16.55",
+            "last_cny":"1.84",
+            "high_cny":"2.37",
+            "low_cny":"1.33",
+            "last_usd":"0.27",
+            "high_usd":"0.35",
+            "low_usd":"0.19"
+        }
+    ],
+    "cmd":"api/market"
+}
+```
+
+### View the depth of the market
+* GET https://api.bibox.com/v1/mdata?cmd=depth&pair=BIX_BTC&size=10
+* POST https://api.bibox.com/v1/mdata
+
+
+Request parameter
+
+| Name        | Necessary or not | Type   | Description | Default  | Value Range |
+| ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
+| pair     | true  | string | Trading pair    |       | BIX_BTC, ETH_BTC, ... |
+| size     | false  | integer | how many   |   200    | 1-200 |
+
+
+POST request method: api/depth
+
+The description of return result
+```
 {
     "result":{
-        "pair":"LTC_BTC",
+        "pair":"BIX_BTC",
         "update_time":1510983122681,
-        "asks":[                            //seller depth
-
-        ],
-        "bids":[                            //buyer depth
+        "asks":[                            //The depth of sellers
             {
-                "price":"0.008596",         //Order Price
-                "volume":"18.54306495"      //Order Volume
+                "price":"0.008654",         //The price of pending order
+                "volume":"200.9123"         //The price of pending orders
+            }
+        ],
+        "bids":[                            //The depth of buyers
+            {
+                "price":"0.008596",         //The price of pending order
+                "volume":"18.54306495"      //The price of pending orders
             },
             {
                 "price":"0.00859289",
@@ -181,202 +357,451 @@ Return Results:
     "cmd":"api/depth"
 }
 ```
-### Trading Records Inquiry
-* GET https://api.bibox.com/v1/mdata?cmd=deals&pair=BIX_BTC&size=10
-* POST https://api.bibox.com/v1/mdata
+Example
 ```
-Request Parameters: 
-cmd: "api/deals"
-body: {
-    pair,       //Trading Pairs, for example, BIX_BTC
-    size,       //from 1 to 200, as default-return 200
+// Request
+{
+    "cmd": "api/depth"
+    "body": {
+        "pair": "BIX_BTC"
+    }
 }
 
-Return Results: 
+// Response
+{
+    "result":{
+        "pair":"BIX_BTC",
+        "update_time":1510983122681,
+        "asks":[                            //The depth of sellers
+            {
+                "price":"0.008654",         //The price of pending orders
+                "volume":"200.9123"         //The volume of pending orders
+            }
+        ],
+        "bids":[                            //The depth of buyers
+            {
+                "price":"0.008596",         //The price of pending orders
+                "volume":"18.54306495"      //The volume of pending orders
+            },
+            {
+                "price":"0.00859289",
+                "volume":"40.13567123"
+            }
+        ]
+    },
+    "cmd":"api/depth"
+}
+```
+
+
+### View trading record history
+* GET https://api.bibox.com/v1/mdata?cmd=deals&pair=BIX_BTC&size=10
+* POST https://api.bibox.com/v1/mdata
+
+Request parameter
+
+| Name        | Necessary or not | Type   | Description | Default  | Value Range |
+| ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
+| pair     | true  | string | Trading pair    |       | BIX_BTC, ETH_BTC, ... |
+| size     | false  | integer | how many   |   200    | 1-200 |
+
+
+POST request method: api/deals
+
+The description of return result
+```
 {
     "result":[
         {
             "pair":"LTC_BTC",
-            "price":"0.008601",                 //Traded price
-            "amount":"24.12584739",             //Traded amount
-            "time":"1512721748000",             //Time/Date
-            "side":2                            //Trade side, 1-buy 2-sell
+            "price":"0.008601",                 //Trading price
+            "amount":"24.12584739",             //Trading amount
+            "time":"1512721748000",             //Trading time
+            "side":2                            //Trading side 1-Buy, 2-Sell
         },
         {
             "pair":"LTC_BTC",
-            "price":"0.008611",                 
-            "amount":"24.23584739",             
-            "time":"1512721748000",             
-            "side":2                            
+            "price":"0.008611",                 //Trading price
+            "amount":"24.23584739",             //Trading amount
+            "time":"1512721748000",             //Trading time
+            "side":2                            //Trading side 1-Buy, 2-Sell
         }
     ],
     "cmd":"api/deals"
 }
 ```
-### Market Ticker Inquiry
-* GET https://api.bibox.com/v1/mdata?cmd=ticker&pair=BIX_BTC
-* POST https://api.bibox.com/v1/mdata
+Example
 ```
-Request Parameters: 
-cmd: "api/ticker"
-body: {
-    pair,       //Trading Pairs, for example, BIX_BTC
+// Request
+{
+    "cmd": "api/deals"
+    "body": {
+        "pair": "LTC_BTC"
+    }
 }
 
-Return Results: 
+// Response
+{
+    "result":[
+        {
+            "pair":"LTC_BTC",
+            "price":"0.008601",                 //Trading price
+            "amount":"24.12584739",             //Trading amount
+            "time":"1512721748000",             //Trading time
+            "side":2                            //Trading side 1-Buy, 2-Sell
+        },
+        {
+            "pair":"LTC_BTC",
+            "price":"0.008611",                 //Trading price
+            "amount":"24.23584739",             //Trading amount
+            "time":"1512721748000",             //Trading time
+            "side":2                            //Trading side 1-Buy, 2-Sell
+        }
+    ],
+    "cmd":"api/deals"
+}
+```
+
+### View the market ticker
+* GET https://api.bibox.com/v1/mdata?cmd=ticker&pair=BIX_BTC
+* POST https://api.bibox.com/v1/mdata
+
+Request parameter
+
+| Name        | Necessary or not | Type   | Description | Default  | Value Range |
+| ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
+| pair     | true  | string | Trading pair    |       | BIX_BTC, ETH_BTC, ... |
+
+POST request method: api/ticker
+
+The description of return result
+```
 {
     "result":{
-        "pair":"BIX_BTC",           //trading pair
-        "buy":"0.00582132",         //Last bid price
-        "buy_amount":"1",           //last bid volume
-        "high":"0.00778847",        //24h High
-        "last":"0.00582156",        //Last Traded Price
-        "low":"0.00540611",         //24h Low
-        "sell":"0.00582152",        //Last ask price
-        "sell_amount":"1",          //last ask volume
-        "timestamp":1510983122665,  //Time Stamp
-        "vol":"70.50811953"         //24h Volume
-        "percent":"+10.02%"         //24h Change Rate
-        "last_cny":"621.53",        //Last Traded Price (CNY)
-        "last_usd":"93.93"          //Last Traded Price (USD)
+        "pair":"BIX_BTC",           //Trading pair
+        "buy":"0.00582132",         //The highest bid price
+        "buy_amount":"1",           //The highest bid amount
+        "high":"0.00778847",        //24h The highest price
+        "last":"0.00582156",        //The lastest trading price
+        "low":"0.00540611",         //24h The lowest price
+        "sell":"0.00582152",        //The lowest ask price
+        "sell_amount":"1",           //The lowest ask amount
+        "timestamp":1510983122665,  //Timestamp
+        "vol":"70.50811953"         //24h trading volume
+        "percent":"+10.02%"         //24h price change percentage
+        "last_cny":"621.53",        //The lastest trading price，equivalent to CNY
+        "last_usd":"93.93"          //The lastest trading price，equivalent to USD
     },
     "cmd":"api/ticker"
 }
 ```
-## User Assets Information Inquiry (apikey is required)
-### General Account Assets
-POST https://api.bibox.com/v1/transfer
+Example
 ```
-Request Parameters: 
-cmd: "transfer/assets"
-body: {
-    select       //Optional, 1-to request details about all coin assets, as default-return total assets of all coins
+// Request
+{
+    "cmd": "api/ticker"
+    "body": {
+        "pair": "BIX_BTC"
+    }
 }
 
-Return Results: 
+// Response
 {
     "result":{
-        "total_btc":"107.71371658",             //Total assets (BTC)
-        "total_cny":"5587362.53",               //Total assets (CNY)
-        "total_usd":"4000.30",                  //Total assets (USD)
-        "assets_list":[                         //Total assets details, if there is none, return []
+        "pair":"BIX_BTC",           //Trading pair
+        "buy":"0.00582132",         //The highest bid price
+        "buy_amount":"1",           //The highest bid amount
+        "high":"0.00778847",        //24h The highest price
+        "last":"0.00582156",        //The lastest trading price
+        "low":"0.00540611",         //24h The lowest price
+        "sell":"0.00582152",        //The lowest ask price
+        "sell_amount":"1",           //The lowest ask amount
+        "timestamp":1510983122665,  //Timestamp
+        "vol":"70.50811953"         //24h trading volume
+        "percent":"+10.02%"         //24h price change percentage
+        "last_cny":"621.53",        //The lastest trading price，equivalent to CNY
+        "last_usd":"93.93"          //The lastest trading price，equivalent to USD
+    },
+    "cmd":"api/ticker"
+}
+```
+
+## Users Asset Information (needs apikey)
+### Common account asset
+POST https://api.bibox.com/v1/transfer
+
+Request parameter
+
+| Name        | Necessary or not | Type   | Description | Default  | Value Range |
+| ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
+| select     | false  | integer |  View or not the asset details   |       | 0-The total assets of all tokens, 1-the asset details of all tokens |
+
+POST request method: transfer/assets
+
+The description of return result
+```
+{
+    "result":{
+        "total_btc":"107.71371658",             //The total assets of all tokens, equivalent to BTC
+        "total_cny":"5587362.53",               //The total assets of all tokens, equivalent to CNY
+        "total_usd":"4000.30",                  //The total assets of all tokens, equivalent to USD
+        "assets_list":[                         //The asset details of tokens
             {
                 "coin_symbol":"BTC",
-                "balance":"102.31666784",       //Available assets
-                "freeze":"0.01800000",          //Frozen assets
-                "BTCValue":"1100.35043000",     //BTC Value
-                "CNYValue":"59448654.69",       //CNY Value
-                "USDValue":"8945419.86",        //USD Value
+                "balance":"102.31666784",       //Available
+                "freeze":"0.01800000",          //Freeze
+                "BTCValue":"1100.35043000",     //equivalent to BTC
+                "CNYValue":"59448654.69",       //equivalent to CNY
+                "USDValue":"8945419.86",        //equivalent to USD
             },
             {
                 "coin_symbol":"ETH",
                 "balance":"100.00000000",
                 "freeze":"0.00000000",
-                "BTCValue":"1100.35043000",     
-                "CNYValue":"59448654.69",       
-                "USDValue":"8945419.86",        
+                "BTCValue":"1100.35043000",
+                "CNYValue":"59448654.69",
+                "USDValue":"8945419.86", 
             },
             {
                 "coin_symbol":"LTC",
                 "balance":"125.34853787",
                 "freeze":"0.00000000",
-                "BTCValue":"1100.35043000",     
-                "CNYValue":"59448654.69",       
-                "USDValue":"8945419.86",      
+                "BTCValue":"1100.35043000",
+                "CNYValue":"59448654.69",  
+                "USDValue":"8945419.86", 
             },
             {
                 "coin_symbol":"BIX",
                 "balance":"712.79411732",
                 "freeze":"0.00000000",
-                "BTCValue":"1100.35043000",     
-                "CNYValue":"59448654.69",      
-                "USDValue":"8945419.86",        
+                "BTCValue":"1100.35043000",
+                "CNYValue":"59448654.69",
+                "USDValue":"8945419.86",
             }
         ]
     },
     "cmd":"transfer/assets"
 }
 ```
-### Withdraw Information
-POST https://api.bibox.com/v1/transfer
+Example
 ```
-Request Parameters: 
-cmd: "transfer/withdrawInfo",
-body: {
-    id,  // Withdraw ID
+// Request
+{
+    "cmd": "transfer/assets"
+    "body": {
+        "select": 1
+    }
 }
 
-Return Results: 
+// Response
+{
+    "result":{
+        "total_btc":"107.71371658",
+        "total_cny":"5587362.53",
+        "total_usd":"4000.30",
+        "assets_list":[
+            {
+                "coin_symbol":"BTC",
+                "balance":"102.31666784",
+                "freeze":"0.01800000",
+                "BTCValue":"1100.35043000",
+                "CNYValue":"59448654.69", 
+                "USDValue":"8945419.86",
+            },
+            {
+                "coin_symbol":"ETH",
+                "balance":"100.00000000",
+                "freeze":"0.00000000",
+                "BTCValue":"1100.35043000",
+                "CNYValue":"59448654.69",
+                "USDValue":"8945419.86",
+            },
+            {
+                "coin_symbol":"LTC",
+                "balance":"125.34853787",
+                "freeze":"0.00000000",
+                "BTCValue":"1100.35043000",
+                "CNYValue":"59448654.69",
+                "USDValue":"8945419.86",
+            },
+            {
+                "coin_symbol":"BIX",
+                "balance":"712.79411732",
+                "freeze":"0.00000000",
+                "BTCValue":"1100.35043000",
+                "CNYValue":"59448654.69", 
+                "USDValue":"8945419.86",
+            }
+        ]
+    },
+    "cmd":"transfer/assets"
+}
+```
+
+### Withdrawal information
+POST https://api.bibox.com/v1/transfer
+
+
+Request parameter
+
+| Name        | Necessary or not | Type   | Description | Default  | Value Range |
+| ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
+| id     | true  | integer |   withdrawal id    |       |   |
+
+POST request method: transfer/withdrawInfo
+
+The description of return result
+```
 {
     "result":{
       	"id":228,
-	"createdAt": 1512756997000,
-	"coin_symbol":"LTC",                        // Coin
-	"to_address":"xxxxxxxxxxxxxxxxxxxxxxxxxx",  // Withdraw Address
-	"status":3,                                 // Status, -2: Unapproved; -1, cancelled; 0: Pending Review; 1: Approved (Ready for coins issuing); 2: Issuing 3: Issued
-	"amount":"1.00000000",                      // Withdraw Amount
-	"fee":0.1                                   // Trading Fee
+        "createdAt": 1512756997000,
+        "coin_symbol":"LTC",                        //
+        "to_address":"xxxxxxxxxxxxxxxxxxxxxxxxxx",  // withdrawal address
+        "status":3,                                 // Status, -2: The review fails; -1: user canceled; 0: to be reviewed; 1: The review passes (token to be listed); 2: token listing; 3: token listing completed
+        "amount":"1.00000000",                      // amount
+        "fee":0.1                                   // fee
+    },
+    "cmd":"transfer/withdrawInfo"
+}
+```
+Example
+```
+// Request
+{
+    "cmd": "transfer/withdrawInfo"
+    "body": {
+        "id": 228
+    }
+}
+
+// Response
+{
+    "result":{
+      	"id":228,
+        "createdAt": 1512756997000,
+        "coin_symbol":"LTC",
+        "to_address":"xxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "status":3,
+        "amount":"1.00000000",
+        "fee":0.1
     },
     "cmd":"transfer/withdrawInfo"
 }
 ```
 
-## Order (apikey is required)
-### Place an order
-POST https://api.bibox.com/v1/orderpending
-```
-Request Parameters: 
-cmd: "orderpending/trade",
-index: 12345,       //random numbers, data type-int, unique identification for certain cmd in batch requests
-body: {
-    pair,           //Trading pairs, BIX_BTC, BIX_ETH, etc.
-    account_type,   //Account type, 0-General Account
-    order_type,     //Order type, 2-limit price order
-    order_side,     //Trade side, 1-buy, 2-sell
-    price,          //Order Price
-    amount,         //Order Amount
-}
 
-Return Results: 
+## Transaction(Needs apikey)
+### place an order
+POST https://api.bibox.com/v1/orderpending
+
+
+Request parameter
+
+| Name        | Necessary or not | Type   | Description | Default  | Value Range |
+| ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
+| pair     | true  | string |  Trading pair   |       |   BIX_BTC, ETH_BTC, ...       |
+| account_type     | true  | integer |  Account type   |       |  0-common account         |
+| order_type     | true  | integer |  Trading type   |       |  2-limit order        |
+| order_side     | true  | integer |  Trading side   |       |  1-Buy，2-Sell        |
+| price     | true  | double |  order price   |       | minimum value 0.00000001         |
+| amount     | true  | double |  order amount   |       | minimum value 0.0001         |
+
+
+POST request method: orderpending/trade
+
+The description of return result
+```
 {
-    "result": 34,     //Return Entrusting Order ID
-    "index": 12345,   //User-defined random numbers
+    "result": 34,     //order id
+    "index": 12345,   //user defined random index
     "cmd":"orderpending/trade"
 }
 ```
-### Cancel an order
-POST https://api.bibox.com/v1/orderpending
+Example
 ```
-Request Parameters: 
-cmd: "orderpending/cancelTrade"
-index: 12345,       //random numbers, data type-int, unique identification for certain cmd in batch requests
-body: {
-    orders_id,  //Entrusting Order ID
+// Request
+{
+    "cmd": "orderpending/trade",
+    "index": 12345,                  //random index, specific one in a batch
+    "body": {
+        "pair": "BIX_BTC",           
+        "account_type": 0, 
+        "order_type": 2, 
+        "order_side": 1,
+        "price": 0.00032, 
+        "amount": 1000 
+    }
 }
 
-Return Results: 
+// Response
 {
-    "result":"撤销中",
-    "index": 12345,   //User-defined random numbers
+    "result": 34,     //order id
+    "index": 12345,   //random index, specific one in a batch
+    "cmd":"orderpending/trade"
+}
+```
+
+
+### cancel an order
+POST https://api.bibox.com/v1/orderpending
+
+Request parameter
+
+| Name        | Necessary or not | Type   | Description | Default  | Value Range |
+| ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
+| orders_id     | true  | integer |  order id   |       |   |
+
+POST request method: orderpending/cancelTrade
+
+The description of return result
+```
+{
+    "result":"cancelling",
+    "index": 12345,   //random index, specific one in a batch
     "cmd":"orderpending/cancelTrade"
 }
 ```
-### Current Entrusting Order
-POST https://api.bibox.com/v1/orderpending
+Example
 ```
-Request Parameters: 
-cmd: "orderpending/orderPendingList"
-body: {
-    pair,             //Optional, Trading Pairs, compatible parameters
-    account_type,     //Optional, Account type, 0-General Account
-    page,             //Page number, starts from 1
-    size,             //Size
-    account_type,     //Optional, Trading coin
-    currency_symbol,  //Optional, Pricing coin
-    order_side        //Optional, Trade side, 1-buy, 2-sell
+// Request
+{
+    "cmd": "orderpending/cancelTrade",
+    "index": 12345,
+    "body": {
+        "orders_id": 12345
+    }
 }
 
-Return Results: 
+// Response
+{
+    "result":"cancelling",
+    "index": 12345,
+    "cmd":"orderpending/cancelTrade"
+}
+```
+
+
+### The current order list
+POST https://api.bibox.com/v1/orderpending
+
+Request parameter
+
+| Name        | Necessary or not | Type   | Description | Default  | Value Range |
+| ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
+| pair     | false  | string |  Trading pair   |       |   BIX_BTC, ETH_BTC, ...       |
+| account_type     | false  | integer |  Account type   |       |  0-common account         |
+| order_side     | false  | integer |  Trading side   |       |  1-Buy，2-Sell        |
+| coin_symbol     | false  | string |  Trading Token   |       |  BIX, EOS, ...        |
+| currency_symbol     | false  | string |  Pricing Token   |       |  BTC, USDT, ...        |
+| page     | true  | integer |  The page number   |       |  from the page 1    |
+| size     | true  | integer |  the amount in one page   |       |  1-50    |
+
+
+POST request method: orderpending/orderPendingList
+
+The description of return result
+```
 {
     "result":{
         "count":1,
@@ -385,18 +810,60 @@ Return Results:
             {
                 "id":159,
                 "createdAt": 1512756997000,
-                "account_type":0,                       //Account type, 0-General Account
-                "coin_symbol":"LTC",                    //Trading coin
-                "currency_symbol":"BTC",                //Pricing coin
-                "order_side":2,                         //Trade side, 1-buy, 2-sell
-                "order_type":2,                         //Order type, 2-limit price order
-                "price":"0.00900000",                   //Entrusting order price, 0 for market price order
-                "amount":"1.00000000",                  //Entrusting order amount, 0 for market price buy order
-                "money":"0.00900000",                   //Entrusting order value, 0 for market price sell order
-                "deal_amount":"0.00000000",             //Executed amount
-                "deal_percent":"0.00%",                 //Executed proportion
-                "unexecuted":"0.00000000",              //Unexecuted amount
-                "status":1                              //Status: 1-Pending Execution, 2-Partially executed, 3-Completely executed, 4-Partially Cancelled, 5-Completely Cancelled, 6-Pending Cancellation
+                "account_type":0,  
+                "coin_symbol":"LTC",                    //Trading Token
+                "currency_symbol":"BTC",                //Pricing Token
+                "order_side":2,                         //Trading side 1-Buy, 2-Sell
+                "order_type":2,                         //2-limit order
+                "price":"0.00900000",                   //order price
+                "amount":"1.00000000",                  //order amount
+                "money":"0.00900000",                   //currency amount (price * amount)
+                "deal_amount":"0.00000000",             //deal amount
+                "deal_percent":"0.00%",                 //deal percentage
+                "unexecuted":"0.00000000",              //unexecuted amount
+                "status":1                              //Status, 1-to be dealt, 2-dealt partly, 3-dealt totally, 4- cancelled partly, 5-cancelled totally, 6-to be cancelled
+            }
+        ]
+    },
+    "cmd":"orderpending/orderPendingList"
+}
+```
+Example
+```
+// Request
+{
+    "cmd": "orderpending/orderPendingList",
+    "body": {
+        "account_type": 0,
+        "order_side": 2,
+        "page": 1,
+        "size": 10,
+        "coin_symbol": "LTC",
+        "currency_symbol": "BTC"
+    }
+}
+
+// Response
+{
+    "result":{
+        "count":1,
+        "page":1,
+        "items":[
+            {
+                "id":159,
+                "createdAt": 1512756997000,
+                "account_type":0,
+                "coin_symbol":"LTC", 
+                "currency_symbol":"BTC",
+                "order_side":2,
+                "order_type":2, 
+                "price":"0.00900000",
+                "amount":"1.00000000",
+                "money":"0.00900000",  
+                "deal_amount":"0.00000000",
+                "deal_percent":"0.00%",
+                "unexecuted":"0.00000000", 
+                "status":1 
             }
         ]
     },
@@ -404,23 +871,27 @@ Return Results:
 }
 ```
 
-### Entrusting Order History
+### The order history
 POST https://api.bibox.com/v1/orderpending
-```
-Request Parameters: 
-cmd: "orderpending/pendingHistoryList"
-body: {
-    pair,             //Optional, Trading Pairs, compatible parameters
-    account_type,     //Optional, Account type, 0-General Account
-    page,             //Page number, starts from 1
-    size,             //Size
-    account_type,     //Optional, Trading coin
-    currency_symbol,  //Optional, Pricing coin
-    order_side,       //Optional, Trade side, 1-buy, 2-sell
-    hide_cancel       //Optional, Hide cancelled orders, 0-no, 1-yes
-}
 
-Return Results: 
+Request parameter
+
+| Name        | Necessary or not | Type   | Description | Default  | Value Range |
+| ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
+| pair     | false  | string |  Trading pair   |       |   BIX_BTC, ETH_BTC, ...       |
+| account_type     | false  | integer |  Account type   |       |  0-common account         |
+| order_side     | false  | integer |  Trading side   |       |  1-Buy，2-Sell        |
+| coin_symbol     | false  | string |  Trading Token   |       |  BIX, EOS, ...        |
+| currency_symbol     | false  | string |  Pricing Token   |       |  BTC, USDT, ...        |
+| page     | true  | integer |  The page number   |       |  from the page 1    |
+| size     | true  | integer |  the amount in one page   |       |  1-50    |
+| hide_cancel     | false  | integer |  hide cancelled orders   |       |  0-not hide，1-hide    |
+
+
+POST request method: orderpending/pendingHistoryList
+
+The description of return result
+```
 {
     "result":{
         "count":1,
@@ -429,19 +900,61 @@ Return Results:
             {
                 "id":159,
                 "createdAt": 1512756997000,
-                "account_type":0,                       //Account type, 0-General Account
-                "coin_symbol":"LTC",                    //Trading coin
-                "currency_symbol":"BTC",                //Pricing coin
-                "order_side":2,                         //Trade side, 1-buy, 2-sell
-                "order_type":2,                         //Order type, 2-limit price order
-                "price":"0.00900000",                   //Entrusting order amount, 0 for market price buy order
-                "amount":"1.00000000",                  //Entrusting order amount, 0 for market price buy order
-                "money":"0.00900000",                   //Entrusting order value, 0 for market price sell order
-                "deal_price":"0.00900000",              //Average Executed Price
-                "deal_amount":"1.00000000",             //Executed amount
-                "deal_money":"0.00900000",              //Executed value
-                "deal_percent":"100%",                  //Executed proportion
-                "status":3                              //Status: 1-Pending Execution, 2-Partially executed, 3-Completely executed, 4-Partially Cancelled, 5-Completely Cancelled, 6-Pending Cancellation
+                "account_type":0,  
+                "coin_symbol":"LTC",                    //Trading Token
+                "currency_symbol":"BTC",                //Pricing Token
+                "order_side":2,                         //Trading side 1-Buy, 2-Sell
+                "order_type":2,                         //2-limit order
+                "price":"0.00900000",                   //order price
+                "amount":"1.00000000",                  //order amount
+                "money":"0.00900000",                   //currency amount (price * amount)
+                "deal_amount":"0.00000000",             //deal amount
+                "deal_percent":"0.00%",                 //deal percentage
+                "unexecuted":"0.00000000",              //unexecuted amount
+                "status":3                              //Status, 1-to be dealt, 2-dealt partly, 3-dealt totally, 4- cancelled partly, 5-cancelled totally, 6-to be cancelled
+            }
+        ]
+    },
+    "cmd":"orderpending/pendingHistoryList"
+}
+```
+Example
+```
+// Request
+{
+    "cmd": "orderpending/pendingHistoryList",
+    "body": {
+        "account_type": 0,
+        "order_side": 2,
+        "page": 1,
+        "size": 10,
+        "coin_symbol": "LTC",
+        "currency_symbol": "BTC"
+    }
+}
+
+// Response
+{
+    "result":{
+        "count":1,
+        "page":1,
+        "items":[
+            {
+                "id":159,
+                "createdAt": 1512756997000,
+                "account_type":0, 
+                "coin_symbol":"LTC",
+                "currency_symbol":"BTC",
+                "order_side":2,
+                "order_type":2,
+                "price":"0.00900000",
+                "amount":"1.00000000",
+                "money":"0.00900000",
+                "deal_price":"0.00900000",
+                "deal_amount":"1.00000000",
+                "deal_money":"0.00900000",
+                "deal_percent":"100%",
+                "status":3
             }
         ]
     },
@@ -449,71 +962,150 @@ Return Results:
 }
 ```
 
-### Entrusting Order Details
+
+### The order
 POST https://api.bibox.com/v1/orderpending
+
+Request parameter
+
+| Name        | Necessary or not | Type   | Description | Default  | Value Range |
+| ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
+| id     | true  | integer |  order id   |       |      |
+
+
+POST request method: orderpending/order
+
+The description of return result
 ```
-Request Parameters: 
-cmd: "orderpending/order"
-body: {
-    id,           //Entrusting Order id
+{
+    "result":{
+        "id":159,
+        "createdAt": 1512756997000,
+        "account_type":0,  
+        "coin_symbol":"LTC",                    //Trading Token
+        "currency_symbol":"BTC",                //Pricing Token
+        "order_side":2,                         //Trading side 1-Buy, 2-Sell
+        "order_type":2,                         //2-limit order
+        "price":"0.00900000",                   //order price
+        "amount":"1.00000000",                  //order amount
+        "money":"0.00900000",                   //currency amount (price * amount)
+        "deal_amount":"0.00000000",             //deal amount
+        "deal_percent":"0.00%",                 //deal percentage
+        "unexecuted":"0.00000000",              //unexecuted amount
+        "status":3                              //Status, 1-to be dealt, 2-dealt partly, 3-dealt totally, 4- cancelled partly, 5-cancelled totally, 6-to be cancelled
+    },
+    "cmd":"orderpending/order"
+}
+```
+Example
+```
+// Request
+{
+    "cmd": "orderpending/order",
+    "body": {
+        "id": 159
+    }
 }
 
-Return Results: 
+// Response
 {
     "result":{
         "id":159,
          "createdAt": 1512756997000,
-         "account_type":0,                       //Account type, 0-General Account
-         "pair":"LTC_BTC",                       //Trading Pairs
-         "coin_symbol":"LTC",                    //Trading coin
-         "currency_symbol":"BTC",                //Pricing coin
-         "order_side":2,                         //Trade side, 1-buy, 2-sell
-         "order_type":2,                         //Order type, 2-limit price order
-         "price":"0.00900000",                   //Entrusting order amount, 0 for market price buy order
-         "amount":"1.00000000",                  //Entrusting order amount, 0 for market price buy order
-         "money":"0.00900000",                   //Entrusting order value, 0 for market price sell order
-         "deal_amount":"0.00000000",             //Executed amount
-         "deal_percent":"0.00%",                 //Executed proportion
-         "unexecuted":"0.00000000",              //Unexecuted amount
-         "status":1                              //Status: 1-Pending Execution, 2-Partially executed, 3-Completely executed, 4-Partially Cancelled, 5-Completely Cancelled, 6-Pending Cancellation
+         "account_type":0,
+         "pair":"LTC_BTC",
+         "coin_symbol":"LTC",
+         "currency_symbol":"BTC", 
+         "order_side":2,
+         "order_type":2,
+         "price":"0.00900000",
+         "amount":"1.00000000",
+         "money":"0.00900000",
+         "deal_amount":"0.00000000",
+         "deal_percent":"0.00%",
+         "unexecuted":"0.00000000",
+         "status":1
     },
     "cmd":"orderpending/order"
 }
 ```
 
-### Trade Record Details
+### The dealed order history
 POST https://api.bibox.com/v1/orderpending
-```
-Request Parameters: 
-cmd: "orderpending/orderHistoryList"
-body: {
-    pair,             //Optional, Trading Pairs, compatible parameters
-    account_type,     //Optional, Account type, 0-General Account
-    page,             //Page number, starts from 1
-    size,             //Size
-    account_type,     //Optional, Trading coin
-    currency_symbol,  //Optional, Pricing coin
-    order_side        //Optional, Trade side, 1-buy, 2-sell
-}
 
-Return Results: 
+Request parameter
+
+| Name        | Necessary or not | Type   | Description | Default  | Value Range |
+| ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
+| pair     | false  | string |  Trading pair   |       |   BIX_BTC, ETH_BTC, ...       |
+| account_type     | false  | integer |  Account type   |       |  0-common account         |
+| order_side     | false  | integer |  Trading side   |       |  1-Buy，2-Sell        |
+| coin_symbol     | false  | string |  Trading Token   |       |  BIX, EOS, ...        |
+| currency_symbol     | false  | string |  Pricing Token   |       |  BTC, USDT, ...        |
+| page     | true  | integer |  The page number   |       |  from the page 1    |
+| size     | true  | integer |  the amount in one page   |       |  1-50    |
+
+
+POST request method: orderpending/orderHistoryList
+
+The description of return result
+```
 {
     "result":{
-        "count":1,              //Total trade records
-        "page":1,               //Current Page
-        "items":[               //Trade Record Details
+        "count":1,
+        "page":1, 
+        "items":[ 
             {
                 "id":228,
                 "createdAt": 1512756997000,
-                "account_type":0,                           //Account type, 0-General Account
-                "coin_symbol":"LTC",                        //Trading coin
-                "currency_symbol":"BTC",                    //Pricing coin
-                "order_side":2,                             //Trade side, 1-buy, 2-sell
-                "order_type":2,                             //Order type, 2-limit price order
-                "price":"0.00886500",                       //Traded Price
-                "amount":"1.00000000",                      //Traded Amount
-                "money":"0.00886500",                       //Traded value (displayed in pricing coin )
-                "fee":0                                     //Trading Fee
+                "account_type":0,
+                "coin_symbol":"LTC",
+                "currency_symbol":"BTC",
+                "order_side":2,
+                "order_type":2, 
+                "price":"0.00886500", 
+                "amount":"1.00000000",
+                "money":"0.00886500",
+                "fee":0 
+            }
+        ]
+    },
+    "cmd":"orderpending/orderHistoryList"
+}
+```
+Example
+```
+// Request
+{
+    "cmd": "orderpending/orderHistoryList",
+    "body": {
+        "account_type": 0,
+        "order_side": 2,
+        "page": 1,
+        "size": 10,
+        "coin_symbol": "LTC",
+        "currency_symbol": "BTC"
+    }
+}
+
+// Response
+{
+    "result":{
+        "count":1,
+        "page":1,
+        "items":[ 
+            {
+                "id":228,
+                "createdAt": 1512756997000,
+                "account_type":0,
+                "coin_symbol":"LTC",
+                "currency_symbol":"BTC", 
+                "order_side":2, 
+                "order_type":2,
+                "price":"0.00886500", 
+                "amount":"1.00000000",
+                "money":"0.00886500",
+                "fee":0
             }
         ]
     },
