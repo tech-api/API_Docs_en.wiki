@@ -8,6 +8,20 @@
 ### 2. Data compression
 All data returned by WebSocket API are compressed by GZIP, which will be decompressed after client receiving the data. Pako is suggested. ([【pako】](https://github.com/nodeca/pako) is a library supports compression and decompression)
 
+Note: Server performs a BASE64 encoding of compressed data, Client decodes BASE64 before decompression.
+
+Decompression Example (nodejs)
+```
+let data = msg.data; // from Server
+let text = pako.inflate(Buffer.from(data, 'base64'), {
+    to: 'string'
+});
+
+let recvMsg = JSON.parse(text); // raw data
+
+```
+
+
 ### 3. WebSocket Library
 [【ws】](https://github.com/websockets/ws) is a WebSocket library under Node.js.
 
