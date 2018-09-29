@@ -23,7 +23,7 @@ Based on the consideration of safety, all API request must be calculated by sign
 
 * **Request Method Body** is the `cmds` in request structure, REST API supports a batch of request, which means `cmds` can contain multiple mthod bodies, each represents an independent API request, every method has a group of required parameters and optional parameters used for defining API. The parameters and their meanings can be viewed in the description of each method. 
 
-* **Signature Method** the hash-based protocol of calculating signatures by users, HmacSHA256 is applied here. 
+* **Signature Method** the hash-based protocol of calculating signatures by users, HmacMD5 is applied here. 
 
 * **Signature** the value calculated by signature is used for ensuring that the signature is valid and not tampered. Please be noted: Signature means **signing the value of cmds after formatting!**
 
