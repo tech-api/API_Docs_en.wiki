@@ -638,6 +638,334 @@ Example
 }
 ```
 
+### Deposit
+POST https://api.bibox.com/v1/transfer
+
+
+Request parameter
+
+| Name        | Necessary or not | Type   | Description | Default  | Value Range |
+| ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
+| coin_symbol     | true  | string |  deposit Token   |       |  BIX, EOS, ...        |
+
+
+POST request method: transfer/transferIn
+
+The description of return result
+```
+{
+    "result":"xxxxxxxxxxxxxxxxx", // deposit address
+    "cmd":"transfer/transferIn"
+}
+```
+Example
+```
+// Request
+{
+    "cmd": "transfer/transferIn"
+    "body":{
+        "coin_symbol":"BIX"
+    }
+}
+
+// Response
+{
+    "result":"xxxxxxxxxxxxxxxxx", // deposit address
+    "cmd":"transfer/transferIn"
+}
+```
+
+### Withdraw
+POST https://api.bibox.com/v1/transfer
+
+
+Request parameter
+
+| Name        | Necessary or not | Type   | Description | Default  | Value Range |
+| ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
+| coin_symbol     | true  | string |  withdraw Token   |       |  BIX, ETH, ...        |
+| amount     | true  | double |  withdraw amount   |       |          |
+| totp_code     | true  | integer |  google code  |       |        |
+| trade_pwd     | true  | string |  trade password   |       |        |
+| addr     | true  | string |  withdraw address   |       |         |
+| addr_remark     | true  | string |  the remark of withdraw address   |       |        |
+| memo     | false  | string |  withdraw tag   |       |  memo is required for some tokens, such as EOS    |
+
+
+POST request method: transfer/transferOut
+
+The description of return result
+```
+{
+    "result":228   //withdrawal id
+    "cmd":"transfer/transferOut"
+}
+```
+Example
+```
+// Request
+{
+    "cmd": "transfer/transferOut"
+    "body":{
+        "coin_symbol":"BIX",
+        "amount":1,
+        "totp_code":703634,
+        "trade_pwd":"12345678",
+        "addr":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "addr_remark":"bibox-1",
+        "memo":"",
+    }
+}
+
+// Response
+{
+    "result":228   // withdrawal id
+    "cmd":"transfer/transferOut"
+}
+```
+
+### Deposit history list
+POST https://api.bibox.com/v1/transfer
+
+
+Request parameter
+
+| Name        | Necessary or not | Type   | Description | Default  | Value Range |
+| ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
+| filter_type     | true  | integer |  filter type   |    0   |   0-all，1-deposit is in process，2-deposit finished，3-deposit failed       |
+| coin_symbol     | false  | string |  deposit token   |       |  BIX, ETH, ...        |
+| page     | true  | integer |  The page number   |       |  from the page 1    |
+| size     | true  | integer |  the amount in one page   |       |  1-50    |
+
+POST request method: transfer/transferInList
+
+The description of return result
+```
+{
+    "result":{
+        "count":2,
+        "page":1,
+        "items":[
+            {
+                "coin_symbol":"ETH",                        // token
+                "to_address":"xxxxxxxxxxxxxxxxxxxxxxxxxx",  // address
+                "amount":"1.00000000",                      // amount
+                "confirmCount":"15",                        // the acknowledgment number
+                "createdAt":1540641511000,
+                "status":2                                 // status,  1-deposit is in process，2-deposit finished，3-deposit failed
+            },
+            {
+                "coin_symbol":"BIX",
+                "to_address":"xxxxxxxxxxxxxxxxxxxxxxxxxx",
+                "amount":"1.00000000",
+                "confirmCount":"15",
+                "createdAt":1540622460000,
+                "status":2
+            }
+        ]
+    },
+    "cmd":"transfer/transferInList"
+}
+```
+Example
+```
+// Request
+{
+    "cmd": "transfer/transferInList"
+    "body": {
+        "filter_type": 0,
+        "page": 1,
+        "size": 10,
+    }
+}
+
+// Response
+{
+    "result":{
+        "count":2,
+        "page":1,
+        "items":[
+            {
+                "coin_symbol":"ETH",
+                "to_address":"xxxxxxxxxxxxxxxxxxxxxxxxxx",
+                "amount":"1.00000000", 
+                "confirmCount":"15", 
+                "createdAt":1540641511000,
+                "status":2                 
+            },
+            {
+                "coin_symbol":"BIX",
+                "to_address":"xxxxxxxxxxxxxxxxxxxxxxxxxx",
+                "amount":"1.00000000",
+                "confirmCount":"15",
+                "createdAt":1540622460000,
+                "status":2
+            }
+        ]
+    },
+    "cmd":"transfer/transferInList"
+}
+```
+
+### Withdraw history list
+POST https://api.bibox.com/v1/transfer
+
+
+Request parameter
+
+| Name        | Necessary or not | Type   | Description | Default  | Value Range |
+| ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
+| filter_type     | true  | integer |  filter type   |    0   |   0-all，1-withdraw is in process，2-withdraw finished，3-withdraw failed       |
+| coin_symbol     | false  | string |  deposit token   |       |  BIX, ETH, ...        |
+| page     | true  | integer |  The page number   |       |  from the page 1    |
+| size     | true  | integer |  the amount in one page   |       |  1-50    |
+
+POST request method: transfer/transferOutList
+
+The description of return result
+```
+{
+    "result":{
+        "count":2,
+        "page":1,
+        "items":[
+            {
+                "coin_symbol":"ETH",                        // token
+                "to_address":"xxxxxxxxxxxxxxxxxxxxxxxxxx",  // address
+                "amount":"1.00000000",                      // amount
+                "fee":"0.00000000",                         // withdraw fee
+                "createdAt":1540641511000,
+                "memo":"",
+                "status":-2                                 // Status, -2: The review fails; -1: user canceled; 0: to be reviewed; 1: The review passes (token to be listed); 2: token listing; 3: token listing completed
+            },
+            {
+                "coin_symbol":"BIX",
+                "to_address":"xxxxxxxxxxxxxxxxxxxxxxxxxx",
+                "amount":"1.00000000",
+                "fee":"0.00000000",
+                "createdAt":1540622460000,
+                "memo":"",
+                "status":3
+            }
+        ]
+    },
+    "cmd":"transfer/transferOutList"
+}
+```
+Example
+```
+// Request
+{
+    "cmd": "transfer/transferOutList"
+    "body": {
+        "filter_type": 0,
+        "page": 1,
+        "size": 10,
+    }
+}
+
+// Response
+{
+    "result":{
+        "count":2,
+        "page":1,
+        "items":[
+            {
+                "coin_symbol":"ETH",  
+                "to_address":"xxxxxxxxxxxxxxxxxxxxxxxxxx", 
+                "amount":"1.00000000",
+                "fee":"0.00000000",    
+                "createdAt":1540641511000,
+                "memo":"",
+                "status":-2
+            },
+            {
+                "coin_symbol":"BIX",
+                "to_address":"xxxxxxxxxxxxxxxxxxxxxxxxxx",
+                "amount":"1.00000000",
+                "fee":"0.00000000",
+                "createdAt":1540622460000,
+                "memo":"",
+                "status":3
+            }
+        ]
+    },
+    "cmd":"transfer/transferOutList"
+}
+```
+
+### Query token config
+POST https://api.bibox.com/v1/transfer
+
+
+Request parameter
+
+| Name        | Necessary or not | Type   | Description | Default  | Value Range |
+| ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
+| coin_symbol     | false  | string |  token   |       | BIX, ETH...  |
+
+POST request method: transfer/coinConfig
+
+The description of return result
+```
+{
+    "result":[
+      	{
+            "coin_symbol":"BTC",
+            "original_decimals":8,              //the original decimals of token
+            "enable_deposit":1,                 //enable deposit，0-no，1-yes
+            "enable_withdraw":1,                //enable withdraw，0-no，1-yes
+            "withdraw_fee":0.0005,              //withdraw fee
+            "withdraw_min":0.005                //the minimum amount
+        },
+        {
+            "coin_symbol":"BIX",
+            "original_decimals":18,
+            "enable_deposit":0,
+            "enable_withdraw":0,
+            "withdraw_fee":2,
+            "withdraw_min":10
+        },
+        ... //other tokens 
+    ],
+    "cmd":"transfer/coinConfig"
+}
+```
+Example
+```
+// Request
+{
+    "cmd": "transfer/coinConfig"
+    "body": {
+        
+    }
+}
+
+// Response
+{
+    "result":[
+      	{
+            "coin_symbol":"BTC",
+            "original_decimals":8, 
+            "enable_deposit":1,
+            "enable_withdraw":1, 
+            "withdraw_fee":0.0005, 
+            "withdraw_min":0.005
+        },
+        {
+            "coin_symbol":"BIX",
+            "original_decimals":18,
+            "enable_deposit":0,
+            "enable_withdraw":0,
+            "withdraw_fee":2,
+            "withdraw_min":10
+        },
+        ... 
+    ],
+    "cmd":"transfer/coinConfig"
+}
+```
+
 ### Withdrawal information
 POST https://api.bibox.com/v1/transfer
 
