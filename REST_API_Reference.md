@@ -815,7 +815,7 @@ Request parameter
 
 | Name        | Necessary or not | Type   | Description | Default  | Value Range |
 | ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
-| filter_type     | true  | integer |  filter type   |       |   -2: The review fails; -1: user canceled; 0: to be reviewed; 1: The review passes (token to be listed); 2: token listing; 3: token listing completed       |
+| filter_type     | false  | integer |  filter type   |       |   -2: The review fails; -1: user canceled; 0: to be reviewed; 1: The review passes (token to be listed); 2: token listing; 3: token listing completed       |
 | coin_symbol     | false  | string |  deposit token   |       |  BIX, ETH, ...        |
 | page     | true  | integer |  The page number   |       |  from the page 1    |
 | size     | true  | integer |  the amount in one page   |       |  1-50    |
