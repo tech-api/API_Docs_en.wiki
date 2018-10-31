@@ -732,7 +732,7 @@ Request parameter
 
 | Name        | Necessary or not | Type   | Description | Default  | Value Range |
 | ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
-| filter_type     | true  | integer |  filter type   |    0   |   0-all，1-deposit is in process，2-deposit finished，3-deposit failed       |
+| filter_type     | false  | integer |  filter type   |    0   |   0-all，1-deposit is in process，2-deposit finished，3-deposit failed       |
 | coin_symbol     | false  | string |  deposit token   |       |  BIX, ETH, ...        |
 | page     | true  | integer |  The page number   |       |  from the page 1    |
 | size     | true  | integer |  the amount in one page   |       |  1-50    |
