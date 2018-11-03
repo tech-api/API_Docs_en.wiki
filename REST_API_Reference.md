@@ -525,7 +525,7 @@ Example
     "cmd":"api/ticker"
 }
 ```
-### 下单限制信息
+### The trade parameter specification
 * GET https://api.bibox.com/v1/orderpending?cmd=tradeLimit
 
 Request parameter
