@@ -525,6 +525,38 @@ Example
     "cmd":"api/ticker"
 }
 ```
+### 下单限制信息
+* GET https://api.bibox.com/v1/orderpending?cmd=tradeLimit
+
+Request parameter
+
+| Name        | Necessary or not | Type   | Description | Default  | Value Range |
+| ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
+
+The description of return result
+```
+{
+    "result":{
+        "min_trade_price":{             //the minimum price
+            "default":"0.00000001",     //the default minimum price, applies to all PAIRs except the PAIRs of USDT-denominated and DAI-denominated
+            "USDT":"0.0001",            //the minimum price applies to the PAIRs of USDT-denominated, more than 0.0001 of the decimal part will be automatically discarded
+            "DAI":"0.0001"              //the minimum price applies to the PAIRs of DAI-denominated, more than 0.0001 of the decimal part will be automatically discarded
+        },
+        "min_trade_amount":{            //the minimum amount
+            "default":"0.0001"          //the minimum amount applies to all PAIRs, more than 0.0001 of the decimal part will be automatically discarded
+        },
+        "min_trade_money":{             //the minimum money (money = price * amount)
+            "USDT":"1",                 //the minimum money applies to the PAIRs of USDT-denominated
+            "DAI":"1",                  //the minimum money applies to the PAIRs of DAI-denominated
+            "GUSD":"1",
+            "BIX":"3",
+            "BTC":"0.0002",
+            "ETH":"0.005"
+        }
+    },
+    "cmd":"tradeLimit"
+}
+```
 
 ## Users Asset Information (needs apikey)
 ### Common account asset
