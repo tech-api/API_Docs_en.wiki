@@ -30,14 +30,13 @@ WebSocket API supports double side messages, both server and client can start pi
 
 WebSocket Server send ping message:
 ```
-{"ping": 1536743613834} // ws.ping(1536743613834)
+{"ping": 1536743613834}
 ```
 
 WebSocket Client will be returned:
 ```
  {"pong": 1536743613834}
 ```
-Note: WebSocket library has supported `ping-pong` system, WebSocket will reply `"pong"` message automaticlly after server send `"ping"` message if the connection is normal. 
 
 Note: the value of `"pong"` is the value of `"ping"` in data returned.
 
@@ -84,7 +83,7 @@ Note: WebSocket Server will disconnect proactively after WebSocket Client ignore
 
 WebSocket Client sends ping message:
 ```
-{"ping": 1536743614839} // ws.ping(1536743614839)
+{"ping": 1536743614839}
 ```
 
 WebSocket Server will return:
