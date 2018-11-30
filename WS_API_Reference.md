@@ -472,7 +472,7 @@ The example of subscribing success return data
     }
 }]
 ```
-datadescription
+data description
 ```
 "data":{
    "pair": Trading pair
@@ -516,3 +516,220 @@ Client will receive the all measured data as long as **Ticker** updates, for exa
     }
 }]
 ```
+
+## Subscribe Login bibox_sub_spot_ALL_ALL_login
+
+```
+{
+  "event": "addChannel",
+  "channel": "bibox_sub_spot_ALL_ALL_login",
+  "apikey": "thisisyourapikey",
+  "sign": "thisissigneddata"
+}
+```
+
+| Name        | Necessary or not | Type   | Description | Default  | Value Range |
+| ------------ | ----- | ------ | ----------------- | ----- | ---------------------------------------- |
+| apikey       | true  | string | Your apikey                |       | |
+| sign       | true  | string | Use your apisecret to sign the whole request data                |       | |
+
+Note: Subscription Login channel will push user-related messages, including: assets, pending orders and history of orders
+
+
+**Sign Steps**
+
+1.Before sign
+```
+{
+  "event": "addChannel",
+  "channel": "bibox_sub_spot_ALL_ALL_login",
+  "apikey": "thisisyourapikey"
+}
+```
+2.**Sort in ascending** with the key of Object
+```
+{
+  "apikey": "thisisyourapikey",
+  "channel": "bibox_sub_spot_ALL_ALL_login",
+  "event": "addChannel"
+}
+```
+3.Format the data and sign
+```
+let data = {
+             "apikey": "thisisyourapikey",
+             "channel": "bibox_sub_spot_ALL_ALL_login",
+             "event": "addChannel"
+           };
+let secret = "thisisyourapisecret";
+let sign = CryptoJS.HmacMD5(JSON.stringify(data), secret).toString(); // return thisissigneddata
+```
+4.Append the signed data to the request params
+```
+{
+  "event": "addChannel",
+  "channel": "bibox_sub_spot_ALL_ALL_login",
+  "apikey": "thisisyourapikey",
+  "sign": "thisissigneddata"
+}
+```
+
+the example of completed signature (nodejs implements)
+
+```js
+
+let CryptoJS = require("crypto-js");
+
+function getSign(data) {
+    let secret = "your apisecret";
+    let sdic = Object.keys(data).sort();//sort in ascending
+    let dataTmp = {};
+    for(let ki in sdic){
+        dataTmp[sdic[ki]] = data[sdic[ki]];
+    }
+    return CryptoJS.HmacMD5(JSON.stringify(dataTmp), secret).toString();
+}
+
+let data = {
+   "event": "addChannel",
+   "channel": 'bibox_sub_spot_ALL_ALL_login',
+   "apikey": "your apikey"
+};
+let sign = getSign(data);//return the signed data
+data.sign = sign;
+
+```
+
+**the example of subscribing correctly**
+
+subscribe correctly
+```
+{
+  "event": "addChannel",
+  "channel": "bibox_sub_spot_ALL_ALL_login",
+  "apikey": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "sign": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+}
+```
+
+the successful response
+```
+[{
+    "channel": "bibox_sub_spot_ALL_ALL_login",
+    "data_type": 0,
+    "data":{ result: '订阅成功' }
+}]
+```
+
+Client will receive the incremental data as long as **the user-related data(assets, pending orders and history of orders)** updates, for example
+
+Normal account assets
+```
+[{
+     "channel":"bibox_sub_spot_ALL_ALL_login",
+     "binary":"0",                              //push compressed data or not, 0-no, 1-yes
+     "data_type":1,
+     "data":{
+         "assets":{                             //Type of Assets
+             "normal":{                         //Normal assets
+                 "BIX":{
+                     "balance":"497.59601765",  //Available
+                     "freeze":"0.00000000"      //Freeze   
+                 },
+                 "USDT":{
+                     "balance":"20.52027574",
+                     "freeze":"22.12000000"
+                 }
+             }
+         }
+     }
+ }]
+```
+
+Credit account assets
+```
+[{
+     "channel":"bibox_sub_spot_ALL_ALL_login",
+     "binary":"0",
+     "data_type":1,
+     "data":{
+         "assets":{                                 //Type of Assets
+             "credit":{                             //Credit assets
+                 "BIX_USDT":{                       //Pair
+                     "BIX":{
+                         "balance":"681.74441804",  //Available
+                         "freeze":"0.00000000"      //Freeze
+                     },
+                     "USDT":{
+                         "balance":"0.21698199",
+                         "freeze":"0.00000000"
+                     }
+                 },
+                 "BTC_USDT":{
+                     "BTC":{
+                         "balance":"100",
+                         "freeze":"0.00000000"
+                     },
+                     "USDT":{
+                         "balance":"10",
+                         "freeze":"0.00000000"
+                     }
+                 }
+             }
+         }
+     }
+ }]
+```
+Note: Credit account assets are distinguished by Pair. The same currencies under different pairs (such as the USDT in BIX_USDT and BTC_USDT) are not related to each other.
+
+Pending orders
+```
+[{
+     "channel":"bibox_sub_spot_ALL_ALL_login",
+     "binary":"0",
+     "data_type":1,
+     "data":{
+         "orderpending":{                           //Type of Pending orders
+             "id":159,
+             "createdAt": 1512756997000,
+             "account_type":0,  
+             "coin_symbol":"LTC",                    //Trading Token
+             "currency_symbol":"BTC",                //Pricing Token
+             "order_side":2,                         //Trading side 1-Buy, 2-Sell
+             "order_type":2,                         //2-limit order
+             "price":"0.00900000",                   //order price
+             "amount":"1.00000000",                  //order amount
+             "money":"0.00900000",                   //currency amount (price * amount)
+             "deal_amount":"0.00000000",             //deal amount
+             "deal_percent":"0.00%",                 //deal percentage
+             "unexecuted":"0.00000000",              //unexecuted amount
+             "status":1                              //Status, 1-to be dealt, 2-dealt partly, 3-dealt totally, 4- cancelled partly, 5-cancelled totally, 6-to be cancelled
+         }
+     }
+ }]
+```
+
+History of orders
+```
+[{
+     "channel":"bibox_sub_spot_ALL_ALL_login",
+     "binary":"0",
+     "data_type":1,
+     "data":{
+         "history":{                                    //Type of History orders
+             "id":228,
+             "createdAt": 1512756997000,
+             "account_type":0,
+             "coin_symbol":"LTC",
+             "currency_symbol":"BTC", 
+             "order_side":2, 
+             "order_type":2,
+             "price":"0.00886500", 
+             "amount":"1.00000000",
+             "money":"0.00886500",
+             "fee":0
+         }
+     }
+}]
+```
+
