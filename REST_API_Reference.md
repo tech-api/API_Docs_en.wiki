@@ -4,8 +4,8 @@
 
 ## Market Quotation(apikey is not necessary)
 ### Network testing
-* GET https://api.bibox.com/v1/public?cmd=ping
-* POST https://api.bibox.com/v1/public
+* GET https://api.bibox.com/v1/mdata?cmd=ping
+* POST https://api.bibox.com/v1/mdata
 
 Request parameter
 
