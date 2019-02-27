@@ -5,6 +5,8 @@
 
 - Bibox market request url: wss://push.bibox.com/
 
+Rate Limiting Policy: To improve data concurrent processing performance, a Websocket connection allows up to 20 channel subscriptions. If you need a large number of subscriptions, you can create multiple Websocket connections.
+
 ### 2. Data compression
 All data returned by WebSocket API are compressed by GZIP, which will be decompressed after client receiving the data. Pako is suggested. ([【pako】](https://github.com/nodeca/pako) is a library supports compression and decompression)
 
