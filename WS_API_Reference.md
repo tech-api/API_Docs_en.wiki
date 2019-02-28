@@ -408,7 +408,7 @@ data description
     "price": The average price of trading,
     "amount": trading amount,
     "time": trading timestamp,
-    "side": trading side, 1-Buy, 2-Sell
+    "side": Taker trading side, 1-Buy, 2-Sell
 }
 ```
 

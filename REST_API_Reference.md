@@ -444,14 +444,14 @@ The description of return result
             "price":"0.008601",                 //Trading price
             "amount":"24.12584739",             //Trading amount
             "time":"1512721748000",             //Trading time
-            "side":2                            //Trading side 1-Buy, 2-Sell
+            "side":2                            //Taker trading side 1-Buy, 2-Sell
         },
         {
             "pair":"LTC_BTC",
             "price":"0.008611",                 //Trading price
             "amount":"24.23584739",             //Trading amount
             "time":"1512721748000",             //Trading time
-            "side":2                            //Trading side 1-Buy, 2-Sell
+            "side":2                            //Taker trading side 1-Buy, 2-Sell
         }
     ],
     "cmd":"api/deals"
@@ -475,14 +475,14 @@ Example
             "price":"0.008601",                 //Trading price
             "amount":"24.12584739",             //Trading amount
             "time":"1512721748000",             //Trading time
-            "side":2                            //Trading side 1-Buy, 2-Sell
+            "side":2                            //Taker trading side 1-Buy, 2-Sell
         },
         {
             "pair":"LTC_BTC",
             "price":"0.008611",                 //Trading price
             "amount":"24.23584739",             //Trading amount
             "time":"1512721748000",             //Trading time
-            "side":2                            //Trading side 1-Buy, 2-Sell
+            "side":2                            //Taker trading side 1-Buy, 2-Sell
         }
     ],
     "cmd":"api/deals"
