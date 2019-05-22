@@ -1357,6 +1357,7 @@ Request parameter
 | Name        | Necessary or not | Type   | Description | Default  | Value Range |
 | ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
 | id     | true  | integer |  order id   |       |      |
+| account_type     | true  | integer |  Account type   |       |  0-spot account         |
 
 
 POST request method: orderpending/order
