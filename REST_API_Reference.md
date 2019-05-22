@@ -586,7 +586,7 @@ The description of return result
 ```
 
 ## Users Asset Information (needs apikey)
-### Common account asset
+### Spot account asset
 POST https://api.bibox.com/v1/transfer
 
 Request parameter
@@ -1176,7 +1176,7 @@ Request parameter
 | Name        | Necessary or not | Type   | Description | Default  | Value Range |
 | ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
 | pair     | false  | string |  Trading pair   |       |   BIX_BTC, ETH_BTC, ...       |
-| account_type     | false  | integer |  Account type   |       |  0-common account         |
+| account_type     | true  | integer |  Account type   |       |  0-spot account         |
 | order_side     | false  | integer |  Trading side   |       |  1-Buy，2-Sell        |
 | coin_symbol     | false  | string |  Trading Token   |       |  BIX, EOS, ...        |
 | currency_symbol     | false  | string |  Pricing Token   |       |  BTC, USDT, ...        |
@@ -1265,7 +1265,7 @@ Request parameter
 | Name        | Necessary or not | Type   | Description | Default  | Value Range |
 | ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
 | pair     | false  | string |  Trading pair   |       |   BIX_BTC, ETH_BTC, ...       |
-| account_type     | false  | integer |  Account type   |       |  0-common account         |
+| account_type     | true  | integer |  Account type   |       |  0-spot account         |
 | order_side     | false  | integer |  Trading side   |       |  1-Buy，2-Sell        |
 | coin_symbol     | false  | string |  Trading Token   |       |  BIX, EOS, ...        |
 | currency_symbol     | false  | string |  Pricing Token   |       |  BTC, USDT, ...        |
@@ -1424,7 +1424,7 @@ Request parameter
 | Name        | Necessary or not | Type   | Description | Default  | Value Range |
 | ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
 | pair     | false  | string |  Trading pair   |       |   BIX_BTC, ETH_BTC, ...       |
-| account_type     | false  | integer |  Account type   |       |  0-common account         |
+| account_type     | true  | integer |  Account type   |       |  0-spot account         |
 | order_side     | false  | integer |  Trading side   |       |  1-Buy，2-Sell        |
 | coin_symbol     | false  | string |  Trading Token   |       |  BIX, EOS, ...        |
 | currency_symbol     | false  | string |  Pricing Token   |       |  BTC, USDT, ...        |
