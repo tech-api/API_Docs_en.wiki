@@ -1,34 +1,71 @@
 > Important: For full request format, please refer to [API Request and Response Format](https://github.com/Biboxcom/API_Docs_en/wiki/REST_Request_Response), the following API interface description is not full. 
 
 **Table of Contents**
+- [Spot Trading](#Spot-trading)
+   - [Market Quotation(apikey is not necessary)](#market-quotationapikey-is-not-necessary)
+        - [Network testing](#network-testing)
+        - [View trading pair](#view-trading-pair)
+        - [View K line](#view-k-line)
+        - [View the market quotation of all tokens](#view-the-market-quotation-of-all-tokens)
+        - [View market quotation of a single token](#view-market-quotation-of-a-single-token)
+        - [View the depth of the market](#view-the-depth-of-the-market)
+        - [View trading record history](#view-trading-record-history)
+        - [View the market ticker](#view-the-market-ticker)
+        - [The trade parameter specification](#the-trade-parameter-specification)
+  - [Users Asset Information (needs apikey)](#users-asset-information-needs-apikey)
+    - [Spot account asset](#common-account-asset)
+    - [Deposit](#deposit)
+    - [Withdraw](#withdraw)
+    - [Deposit history list](#deposit-history-list)
+    - [Withdraw history list](#withdraw-history-list)
+    - [Query token config](#query-token-config)
+    - [Withdrawal information](#withdrawal-information)
+    - [Transaction(Needs apikey)](#transactionneeds-apikey)
+    - [place an order](#place-an-order)
+    - [cancel an order](#cancel-an-order)
+    - [The current order list](#the-current-order-list)
+    - [The order history](#the-order-history)
+    - [The order](#the-order)
+    - [The dealed order history](#the-dealed-order-history)
 
-- [Market Quotation(apikey is not necessary)](#market-quotationapikey-is-not-necessary)
-  - [Network testing](#network-testing)
-  - [View trading pair](#view-trading-pair)
-  - [View K line](#view-k-line)
-  - [View the market quotation of all tokens](#view-the-market-quotation-of-all-tokens)
-  - [View market quotation of a single token](#view-market-quotation-of-a-single-token)
-  - [View the depth of the market](#view-the-depth-of-the-market)
-  - [View trading record history](#view-trading-record-history)
-  - [View the market ticker](#view-the-market-ticker)
-  - [The trade parameter specification](#the-trade-parameter-specification)
-- [Users Asset Information (needs apikey)](#users-asset-information-needs-apikey)
-  - [Common account asset](#common-account-asset)
-  - [Deposit](#deposit)
-  - [Withdraw](#withdraw)
-  - [Deposit history list](#deposit-history-list)
-  - [Withdraw history list](#withdraw-history-list)
-  - [Query token config](#query-token-config)
-  - [Withdrawal information](#withdrawal-information)
-- [Transaction(Needs apikey)](#transactionneeds-apikey)
-  - [place an order](#place-an-order)
-  - [cancel an order](#cancel-an-order)
-  - [The current order list](#the-current-order-list)
-  - [The order history](#the-order-history)
-  - [The order](#the-order)
-  - [The dealed order history](#the-dealed-order-history)
+- [Credit Trading](#Credit-Trading)
+  - [Lend(needs apikey)](##Lend)
+    - [Publish lend order book](###Publish-lend-order-book)
+    - [Cancel lend order book](###Cancel-lend-order-book)
+    - [Get my lend orderbook](###Get-my-lend-orderbook)
+    - [Get my lend order](###Get-my-lend-order)
+    - [Get my lendassets](###Get-my-lend-assets)
+  - [Borrow(needs apikey)](##Borrow)
+    - [Place borrow book](###Place-borrow-book)
+    - [Borrow order cancel](###Borrow-order-cancel)
+    - [Refund](###Refund)
+    - [Get my borrow order](###Get-my-borrow-order)
+    - [Credit trading depth](###Credit-trading-depth)
+    - [Borrow Assets](##Borrow-Assets)
+  - [Trading(needs apikey)](##Trading)
+    - [Place an order](###Place-an-order)
+    - [Cancel trade](###Cancel-trade)
+    - [The current credit order list](###The-current-credit-order-list)
+    - [The credit order history](###The-credit-order-history)
+    - [The credit order](###The-credit-order)
+    - [The dealed credit order history](###The-dealed-credit-order-history)
+
+- [Transfer Assets](#Transfer-Assets)
+  - [Query assets](##Query-assets)
+    - [Main assets](###Main-assets)
+    - [Spot account assets](###Spot-account-asset)
+    - [Contract Assets](https://github.com/Biboxcom/API_Docs_en/wiki/REST_API_Reference_C#check-contract-funds)
+    - [Credit Assets](###Credit-Assets)
+  - [Main Assets <-> Spot Assets(need apikey)](##Main-Assets-And-Spot-Assets)
+    - [Main assets <-> spot assets](###Main-assets-transfer-to-spot-assets)
+  - [Main-assets <-> Credit Assets(need apikey)](##Main-assets-transfer-to-spot-assets)
+    - [Main assets to credit assets](###Main-assets-to-credit-assets)
+    - [Credit assets transfer to main assets](###Credit-assets-transfer-to-main-assets)
+  - [Main Assets -> Contract Assets(need apikey)](###Main-Assets-Transfer-to-Contract-Assets)
+    - [Main Assets Transfer to Contract Assets](###Main-Assets-Transfer-to-Contract-Assets)
 
 
+# Spot trading
 ## Market Quotation(apikey is not necessary)
 ### Network testing
 * GET https://api.bibox.com/v1/mdata?cmd=ping
@@ -1087,7 +1124,7 @@ Request parameter
 | Name        | Necessary or not | Type   | Description | Default  | Value Range |
 | ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
 | pair     | true  | string |  Trading pair   |       |   BIX_BTC, ETH_BTC, ...       |
-| account_type     | true  | integer |  Account type   |       |  0-common account         |
+| account_type     | true  | integer |  Account type   |       |  0-spot account         |
 | order_type     | true  | integer |  Trading type   |       |  2-limit order        |
 | order_side     | true  | integer |  Trading side   |       |  1-Buy，2-Sell        |
 | price     | true  | double |  order price   |       | minimum value 0.00000001         |
@@ -1207,7 +1244,7 @@ The description of return result
                 "deal_amount":"0.00000000",             //deal amount
                 "deal_percent":"0.00%",                 //deal percentage
                 "unexecuted":"0.00000000",              //unexecuted amount
-                "status":1                              //Status, 1-to be dealt, 2-dealt partly, 3-dealt totally, 4- cancelled partly, 5-cancelled totally, 6-to be cancelled
+                "status":1                              //Status,-1-fail, 0,1-to be dealt, 2-dealt partly, 3-dealt totally, 4- cancelled partly, 5-cancelled totally, 6-to be cancelled
             }
         ]
     },
@@ -1297,7 +1334,7 @@ The description of return result
                 "deal_amount":"0.00000000",             //deal amount
                 "deal_percent":"0.00%",                 //deal percentage
                 "unexecuted":"0.00000000",              //unexecuted amount
-                "status":3                              //Status, 1-to be dealt, 2-dealt partly, 3-dealt totally, 4- cancelled partly, 5-cancelled totally, 6-to be cancelled
+                "status":3                              //Status,-1-fail, 0,1-to be dealt, 2-dealt partly, 3-dealt totally, 4- cancelled partly, 5-cancelled totally, 6-to be cancelled
             }
         ]
     },
@@ -1379,7 +1416,7 @@ The description of return result
         "deal_amount":"0.00000000",             //deal amount
         "deal_percent":"0.00%",                 //deal percentage
         "unexecuted":"0.00000000",              //unexecuted amount
-        "status":3                              //Status, 1-to be dealt, 2-dealt partly, 3-dealt totally, 4- cancelled partly, 5-cancelled totally, 6-to be cancelled
+        "status":3                              //Status, -1-fail, 0,1-to be dealt, 2-dealt partly, 3-dealt totally, 4- cancelled partly, 5-cancelled totally, 6-to be cancelled
     },
     "cmd":"orderpending/order"
 }
@@ -1499,3 +1536,1319 @@ Example
     "cmd":"orderpending/orderHistoryList"
 }
 ```
+
+# Credit Trading
+## Lend
+
+### Publish lend order book
+POST https://api.bibox.com/v1/credit
+
+Request parameter
+
+| Name        | Necessary or not | Type   | Description | Default  | Value Range |
+| ----------- | ---------------- | ------ | ----------- | -------- | ----------- |
+| coin_symbol     | true  | string |  Trading Token   |       |  USDT, EOS, ...        |
+| amount     | true  | double |  lend amount   |       |          |
+| interest_rate     | true  | double |  rate of interest   |       |      |
+| is_insurance     | true  | integer |  pay insurance   |       |  0 NO; 1 YES    |
+| force     | true  | integer |     |       |   1   |
+
+
+POST request method: lendOrderbook/publish
+
+The description of return result
+```
+
+```
+Example 
+```
+// Request
+{
+    "cmd":"lendOrderbook/publish",
+    "body":{
+        "coin_symbol":"EOS",
+        "amount":"5",
+        "interest_rate":0.001,
+        "is_insurance":1,
+        "force":1
+    }
+}
+
+// Response
+{
+    "result":"操作成功",
+    "cmd":"lendOrderbook/publish"
+}
+
+```
+
+### Cancel lend order book
+POST https://api.bibox.com/v1/credit
+
+Request parameter
+
+| Name        | Necessary or not | Type   | Description | Default  | Value Range |
+| ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
+| orderbook_id     | true  | integer |  order book id   |       |      |
+
+
+POST request method: lendOrderbook/cancel
+
+The description of return result
+```
+
+```
+Example 
+```
+// Request
+{
+    "cmd":"lendOrderbook/cancel",
+    "body":{
+        "orderbook_id":9064
+    }
+}
+
+// Response
+{
+    "result":"操作成功",
+    "cmd":"lendOrderbook/cancel"
+}
+
+```
+### Get my lend orderbook
+POST https://api.bibox.com/v1/credit
+
+Request parameter
+
+| Name        | Necessary or not | Type   | Description | Default  | Value Range |
+| ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
+| coin_symbol     | true  | string |  Trading Token   |       |  USDT, EOS, ...        |
+| status     | true  | integer or integerArray |  order status   |       |  0to be dealt, 1 dealt partly, 2 dealt totally |
+| page     | true  | integer |  The page number   |       |  from the page 1    |
+| size     | true  | integer |  the amount in one page   |       |  1-50    |
+
+
+POST request method: lendOrderbook/get
+
+The description of return result
+```
+
+```
+Example 
+```
+// Request
+{
+    "cmd":"lendOrderbook/get",
+    "body":{
+        "page":1,
+        "status":[
+            0,
+            1
+        ],
+        "coin_symbol":"EOS",
+        "size":50
+    }
+}
+
+// Response
+{
+    "result":{
+        "count":1,
+        "page":1,
+        "items":[
+            {
+                "id":1,
+                "user_id":10000000,
+                "coin_id":61,
+                "coin_symbol":"EOS",
+                "amount":5, // to be dealt amount
+                "amount_finish":0, // dealt amount
+                "interest_rate":0.001, // interest rate
+                "period":7,
+                "expireAt":"2018-12-29T10:59:18.000Z", 
+                "status":0,
+                "createdAt":"2018-12-22T10:59:18.000Z" 
+            }
+        ],
+        "validSymbols":[
+            "EOS"
+        ]
+    },
+    "cmd":"lendOrderbook/get"
+}
+
+```
+### Get my lend order 
+POST https://api.bibox.com/v1/credit
+
+Request parameter
+
+| Name        | Necessary or not | Type   | Description | Default  | Value Range |
+| ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
+| coin_id     | true  | integer |  tokens id   |       |  USDT, EOS, ...        |
+| status     | true  | integer Or integerArray |  order status   |       |  0 to be dealt, 1partly refund, 2 refund total  |
+| page     | true  | integer |  The page number   |       |  from the page 1    |
+| size     | true  | integer |  the amount in one page   |       |  1-50    |
+
+
+POST request method: lendOrder/get
+
+The description of return result
+```
+
+```
+Example 
+```
+// Request
+{
+    "cmd":"lendOrder/get",
+    "body":{
+        "page":1,
+        "status":[
+            0,
+            1
+        ],
+        "coin_symbol":"EOS",
+        "size":1
+    }
+}
+
+// Response
+
+```
+
+### Get my lend assets
+POST https://api.bibox.com/v1/credit
+
+Request parameter
+
+| Name        | Necessary or not | Type   | Description | Default  | Value Range |
+| ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
+| coin_symbol     | true  | string |  Trading Token   |       |  USDT, EOS, ...        |
+
+POST request method: transferAssets/lendAssets
+
+The description of return result
+```
+
+```
+Example 
+```
+// Request
+{
+    "cmd":"transferAssets/lendAssets",
+    "body":{
+        "coin_symbol":"EOS"
+    }
+}
+
+// Response
+{
+    "result":{
+        "balance":"1.52319980", // Available
+        "lend":"0.00000000", // to be dealt amount 
+        "lend_book":"0.00000000", // lend book amount 
+        "interest":"0.00000000", // to be dealt interest
+        "lend_receipt":"1.44000000", // has receipt amount 
+        "interest_receipt":"0.16115200" // has receipt interest
+    },
+    "cmd":"transferAssets/lendAssets"
+}
+
+```
+
+## Borrow (needs apikey)
+### Place borrow book
+POST https://api.bibox.com/v1/credit
+
+Request parameter
+
+| Name        | Necessary or not | Type   | Description | Default  | Value Range |
+| ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
+| coin_symbol     | true  | string |  Trading Token   |       |  USDT, EOS, ...        |
+| pair     | true  | string |  Trading pair   |       |  BTC_USDT, ETH_USDT, ...        |
+| amount     | false  | double |  borrow amount   |       |          |
+| interest_rate     | true  | double |  borrow interest rate   |       |      |
+
+
+POST request method: borrowOrder/book
+
+The description of return result
+```
+
+```
+Example 
+```
+// Request
+{
+    "cmd":"borrowOrder/book",
+    "body":{
+        "interest_rate":0.0001,
+        "amount":"5",
+        "coin_symbol":"EOS",
+        "pair":"EOS_USDT"
+    }
+}
+
+// Response
+{
+    "result":"操作success",
+    "cmd":"borrowOrder/book"
+}
+
+```
+
+### Borrow order cancel
+POST https://api.bibox.com/v1/credit
+
+Request parameter
+
+| Name        | Necessary or not | Type   | Description | Default  | Value Range |
+| ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
+| order_id     | true  | integer |  order id   |       |      |
+
+
+POST request method: borrowOrder/cancel
+
+The description of return result
+```
+
+```
+Example 
+```
+// Request
+{
+    "cmd":"borrowOrder/cancel",
+    "body":{
+        "order_id":2809
+    }
+}
+
+// Response
+{
+    "result":"操作成功",
+    "cmd":"borrowOrder/cancel"
+}
+
+```
+
+### Refund
+POST https://api.bibox.com/v1/credit
+
+Request parameter
+
+| Name        | Necessary or not | Type   | Description | Default  | Value Range |
+| ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
+| order_id     | true  | integer |  order id   |       |          |
+| amount     | true  | double |  refund amount   |       |      |
+
+POST request method: borrowOrder/refund
+
+The description of return result
+```
+
+```
+Example 
+```
+// Request
+{
+    "cmd":"borrowOrder/refund",
+    "body":{
+        "order_id":1,
+        "amount":"5.0036"
+    }
+}
+
+// Response
+{
+    "result":"操作成功",
+    "cmd":"borrowOrder/refund"
+}
+
+```
+
+### Get my borrow order
+POST https://api.bibox.com/v1/credit
+
+Request parameter
+
+| Name        | Necessary or not | Type   | Description | Default  | Value Range |
+| ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
+| coin_symbol     | true  | string |  Trading Token   |       |  USDT, EOS, ...        |
+| pair     | true  | string |  Trading pair   |       |  BTC_USDT, ETH_USDT, ...        |
+| status     | true  | integer Or integerArray |  order status   |       |  0 to be dealt, 1 borrow success, 2partly refund, 3-6 dealt totally    |
+| page     | true  | integer |  The page number   |       |  from the page 1    |
+| size     | true  | integer |  the amount in one page   |       |  1-50    |
+
+
+POST request method: borrowOrder/get
+
+The description of return result
+```
+ 0 to be dealt, 1 borrow success, 2 partly refund, 3-6 dealt totally
+
+```
+Example 
+```
+// Request
+{
+    "cmd":"borrowOrder/get",
+    "body":{
+        "page":1,
+        "status":[
+            1,
+            2
+        ],
+        "size":1,
+        "pair":"EOS_USDT"
+    }
+}
+
+// Response
+{
+    "result":{
+        "count":1,
+        "page":1,
+        "items":[
+            {
+                "id":1,
+                "user_id":1000,
+                "coin_id":61,
+                "coin_symbol":"EOS",
+                "pair":"EOS_USDT",
+                "amount":"5", // amount to refund
+                "amount_refund":0, // amount has refund
+                "interest_rate":0.0001,
+                "interest":0, //refund interest 
+                "interest_refund":0, // has refund interest  
+                "period":7,
+                "expireAt":"2018-12-22T11:09:22.000Z", // refund time
+                "status":0,
+                "createdAt":"2018-12-22T11:09:22.000Z"
+            }
+        ],
+        "validSymbols":[
+            {
+                "coin_symbol":"EOS",
+                "pair":"EOS_USDT"
+            }
+        ]
+    },
+    "cmd":"borrowOrder/get"
+}
+
+```
+
+### Credit trading depth
+POST https://api.bibox.com/v1/credit
+
+Request parameter
+
+| Name        | Necessary or not | Type   | Description | Default  | Value Range |
+| ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
+| coin_symbol     | true  | string |  Trading Token   |       |  USDT, EOS, ...        |
+| pair     | true  | string |  Trading pair   |       |  BTC_USDT, ETH_USDT, ...        |
+
+POST request method: borrowDepth/get
+
+The description of return result
+```
+
+```
+Example 
+```
+// Request
+{
+    "cmd":"borrowDepth/get",
+    "body":{
+        "coin_symbol":"EOS",
+        "pair":"EOS_USDT"
+    }
+}
+
+// Response
+{
+    "result":{
+        "lend":[ // Lend Depth
+            {
+                "interest_rate":"0.07", //lend interest rate
+                "total":"5.20000000", // total lend amount
+                "number":1
+            },
+            {
+                "interest_rate":"0.08",
+                "total":"21657.73800000",
+                "number":19
+            }
+        ],
+        "borrow":[// Borrwow Depth
+            {
+                "interest_rate":"0.01", // borrow interest rate
+                "total":"5.00000000", // total borrow amount 
+                "number":1
+            }
+        ],
+        "history":[// Deal history
+            {
+                "interest_rate":0.0008, 
+                "amount":"26.480", 
+                "createdAt":"2018-12-19T22:05:21.000Z"
+            },
+            {
+                "interest_rate":0.0008,
+                "amount":"6000.000",
+                "createdAt":"2018-12-19T10:24:27.000Z"
+            }
+        ]
+    },
+    "cmd":"borrowDepth/get"
+}
+
+```
+
+### Borrow Assets
+POST https://api.bibox.com/v1/credit
+
+Request parameter
+
+| Name        | Necessary or not | Type   | Description | Default  | Value Range |
+| ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
+| coin_symbol     | true  | string |  Trading Token   |       |  BTC, EOS, ...        |
+| currency_symbol     | true  | string |  Pricing Token   |       |  USDT        |
+
+POST request method: transferAssets/borrowAssets
+
+The description of return result
+
+Example 
+```
+// Request
+{
+    "cmd":"transferAssets/borrowAssets",
+    "body":{
+        "coin_symbol":"EOS",
+        "currency_symbol":"USDT"
+    }
+}
+
+// Response
+{
+    "result":{
+        "pair":"EOS_USDT",
+        "currency_deposit":"13.02329860", 
+        "currency_borrow":"0.00000000",
+        "currency_can_borrow":"13.0232986",
+        "currency_borrow_book":"13.0232986",
+        "margin_radio":"-1", // margin radio -1: Infinite
+        "leverage_ratio":3,
+        "force_price":"0",
+        "bust_price":"0",
+        "items":[
+            {
+                "coin_symbol":"EOS",
+                "coin_id":61,
+                "balance":"5", // Available
+                "freeze":"0", // freeze
+                "borrow":"0", // borrow amount
+                "can_transfer_credit":"0",
+                "can_transfer_main":"1.52319980",
+                "can_borrow":"5", // can borrow amout
+                "borrow_book":"5.00000000", // borrow order book
+                "force_price":"0", // force price
+                "bust_price":"0", 
+                "price":"2.60465972",
+                "interest":"0.00000000", // interest
+                "total":"5.00000000" // total amount
+            },
+            {
+                "coin_symbol":"USDT",
+                "coin_id":60,
+                "balance":"0",
+                "freeze":"0",
+                "borrow":"0",
+                "can_transfer_credit":"0",
+                "can_transfer_main":"0.00974689",
+                "can_borrow":"13.0232986",
+                "borrow_book":"0",
+                "force_price":"0",
+                "bust_price":"0",
+                "price":"1",
+                "interest":"0",
+                "total":"0.00000000"
+            }
+        ]
+    },
+    "cmd":"transferAssets/borrowAssets"
+}
+
+```
+
+
+## Trading (needs apikey)
+### Place an order
+POST https://api.bibox.com/v1/credit
+
+
+Request parameter
+
+| Name        | Necessary or not | Type   | Description | Default  | Value Range |
+| ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
+| pair     | true  | string |  Trading pair   |       |   BTC_USDT, ETH_USDT,       |
+| account_type     | true  | integer |  Account type   |       |  1-credit account        |
+| order_type     | true  | integer |  Order type   |       |  2-limit order        |
+| order_side     | true  | integer |  Trading side   |       |  1-buy，2-Sell        |
+| price     | true  | double |  order price   |       | minimum value 0.00000001         |
+| amount     | true  | double |  order amount   |       | minimum value 0.0001         |
+
+POST request method: trade/trade
+
+The description of return result
+```
+{
+    "id":"4631142976192513",                // order id
+    "createdAt": 1512756997000,
+    "account_type":0,                       //account type 1-credit
+    "coin_symbol":"LTC",                    //Trading Token
+    "currency_symbol":"BTC",                //Pricing Token
+    "order_side":2,                         //Trading side 1-Buy, 2-Sell
+    "order_type":2,                         //2-limit order
+    "price":"0.00900000",                   //order price
+    "amount":"1.00000000",                  //order amount
+    "money":"0.00900000",                   //currency amount (price * amount)
+    "deal_amount":"0.00000000",             //deal amount
+    "deal_percent":"0.00%",                 //deal percentage
+    "unexecuted":"0.00000000",              //unexecuted amount
+    "status":1                              //Status,-1-fail, 0,1-to be dealt, 2-dealt partly, 3-dealt totally, 4- cancelled partly, 5-cancelled totally, 6-to be cancelled
+}
+```
+Example 
+```
+// Request
+[
+    {
+        "cmd":"trade/trade",
+        "body":{
+            "account_type":1,           //Account type, 1-credit account
+            "pair":"EOS_USDT",          //Trading pair, EOS_USDT,BTC_USDT,..
+            "order_type":2,             //Trading type, 2-limit order
+            "order_side":1,             //Trading side，1-Buy，2-Sell
+            "price":"4.8099",           //order price
+            "amount":"1.0395",          //order amount
+        }
+    }
+]
+
+// Response
+{
+    
+    "id":"4631142976192513",         //order id
+    "account_type":1,                //Account type, 1-credit account
+    "pair":"EOS_USDT",               //Trading pair, EOS_USDT,BTC_USDT,..
+    "order_side":1,                  //Trading side，1-Buy，2-Sell
+    "order_type":2,                  //Trading type, 2-limit order
+    "price":4.8099,                  //order price
+    "amount":1.0395,                 //order amount
+    "money":4.99989105,              //order price
+    "status":1,                      //Status,-1-fail, 0,1-to be dealt, 2-dealt partly, 3-dealt totally, 4- cancelled partly, 5-cancelled totally, 6-to be cancelled
+    "updatedAt":1558601946687,
+    "createdAt":1558601946687
+}
+```
+
+
+
+### Cancel trade 
+POST https://api.bibox.com/v1/credit
+
+Request parameter
+
+| Name        | Necessary or not | Type   | Description | Default  | Value Range |
+| ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
+| orders_id     | true  | string |  order id   |       |   |
+
+POST request method: trade/cancel
+
+The description of return result
+```
+{
+    "result":"Canceling",
+    "cmd":"trade/cancel"
+}
+```
+Example 
+```
+// Request
+{
+    "cmd": "trade/cancel",
+    "body": {
+        "orders_id": "4631142976192513"               //order id
+    }
+}
+
+// Response
+{
+    "result":"ok",
+    "cmd":"trade/cancel"
+}
+```
+
+
+### The current credit order list
+POST https://api.bibox.com/v1/orderpending
+
+Request parameter
+
+| Name        | Necessary or not | Type   | Description | Default  | Value Range |
+| ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
+| pair     | false  | string |  Trading pair   |       |   BIX_BTC, ETH_BTC, ...       |
+| account_type     | true  | integer |  Account type   |       |  1-credit account        |
+| order_side     | false  | integer |  Trading side   |       |  1-buy，2-Sell        |
+| coin_symbol     | false  | string |  Trading Token   |       |  BIX, EOS, ...        |
+| currency_symbol     | false  | string |  Pricing Token   |       |  BTC, USDT, ...        |
+| page     | true  | integer |  The page number   |       |  from the page 1    |
+| size     | true  | integer |  the amount in one page   |       |  1-50    |
+
+
+POST request method: orderpending/orderPendingList
+
+The description of return result
+```
+{
+    "result":{
+        "count":1,
+        "page":1,
+        "items":[
+            {
+                "id":"4631142976192513",
+                "createdAt": 1512756997000,
+                "account_type":1,                       //Account type 1-credit account
+                "coin_symbol":"EOS",                    //Trading Token
+                "currency_symbol":"USDT",               //Pricing Token
+                "order_side":2,                         //Trading side，1-buy，2-Sell
+                "order_type":2,                         //order type，2-limit order
+                "price":"0.00900000",                   //order price
+                "amount":"1.00000000",                  //order amount
+                "money":"0.00900000",                   //order money
+                "deal_amount":"0.00000000",             //deal amount
+                "deal_percent":"0.00%",                 //deal percentage
+                "unexecuted":"0.00000000",              //unexecuted amount
+                "status":1                              //Status,-1-fail, 0,1-to be dealt, 2-dealt partly, 3-dealt totally, 4- cancelled partly, 5-cancelled totally, 6-to be cancelled
+            }
+        ]
+    },
+    "cmd":"orderpending/orderPendingList"
+}
+```
+Example 
+```
+// Request
+{
+    "cmd": "orderpending/orderPendingList",
+    "body": {
+        "account_type": 1,
+        "order_side": 2,
+        "page": 1,
+        "size": 10,
+        "coin_symbol": "EOS",
+        "currency_symbol": "USDT"
+    }
+}
+
+// Response
+{
+    "result":{
+        "count":1,
+        "page":1,
+        "items":[
+            {
+                "id":"4631142976192513",
+                "createdAt": 1512756997000,
+                "account_type":1,                       //Account type 1-credit account
+                "coin_symbol":"EOS",                    //Trading Token
+                "currency_symbol":"USDT",               //Pricing Token
+                "order_side":2,                         //Trading side，1-buy，2-Sell
+                "order_type":2,                         //order type，2-limit order
+                "price":"0.00900000",                   //order price
+                "amount":"1.00000000",                  //order amount
+                "money":"0.00900000",                   //order money
+                "deal_amount":"0.00000000",             //deal amount
+                "deal_percent":"0.00%",                 //deal percentage
+                "unexecuted":"0.00000000",              //unexecuted amount
+                "status":1                              //Status,-1-fail, 0,1-to be dealt, 2-dealt partly, 3-dealt totally, 4- cancelled partly, 5-cancelled totally, 6-to be cancelled
+            }
+        ]
+    },
+    "cmd":"orderpending/orderPendingList"
+}
+```
+
+### The credit order history
+POST https://api.bibox.com/v1/orderpending
+
+Request parameter
+
+| Name        | Necessary or not | Type   | Description | Default  | Value Range |
+| ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
+| pair     | false  | string |  Trading pair   |       |   BIX_BTC, ETH_BTC, ...       |
+| account_type     | true  | integer |  Account type   |       |  1-credit account        |
+| order_side     | false  | integer |  Trading side   |       |  1-buy，2-Sell        |
+| coin_symbol     | false  | string |  Trading Token   |       |  EOS, ...        |
+| currency_symbol     | false  | string |  Pricing Token   |       | USDT, ...        |
+| hide_cancel     | false  | integer |  ide cancelled orders   |       |  0-not hide，1-hide    |
+| page     | true  | integer |  The page number   |       |  from the page 1    |
+| size     | true  | integer |  the amount in one page   |       |  1-50    |
+
+
+POST request method: orderpending/pendingHistoryList
+
+The description of return result
+```
+{
+    "result":{
+        "count":1,
+        "page":1,
+        "items":[
+            {
+                "id":"4631142976192513",
+                "createdAt": 1512756997000,
+                "account_type":1,                       //Account type 1-credit account
+                "coin_symbol":"EOS",                    //Trading Token
+                "currency_symbol":"USDT",               //Pricing Token
+                "order_side":2,                         //Trading side，1-buy，2-Sell
+                "order_type":2,                         //order type，2-limit order
+                "price":"0.00900000",                   //order price
+                "amount":"1.00000000",                  //order amount
+                "money":"0.00900000",                   //order money
+                "deal_price":"0.00900000",              //deal price
+                "deal_amount":"1.00000000",             //deal amount 
+                "deal_money":"0.00900000",              //deal money
+                "deal_percent":"100%",                  //deal percentage
+                "status":3                              //Status,-1-fail, 0,1-to be dealt, 2-dealt partly, 3-dealt totally, 4- cancelled partly, 5-cancelled totally, 6-to be cancelled
+            }
+        ]
+    },
+    "cmd":"orderpending/pendingHistoryList"
+}
+```
+Example 
+```
+// Request
+{
+    "cmd": "orderpending/pendingHistoryList",
+    "body": {
+        "account_type": 1,
+        "order_side": 2,
+        "page": 1,
+        "size": 10,
+        "coin_symbol": "EOS",
+        "currency_symbol": "USDT"
+    }
+}
+
+// Response
+{
+    "result":{
+        "count":1,
+        "page":1,
+        "items":[
+            {
+                "id":"4631142976192513",
+                "createdAt": 1512756997000,
+                "account_type":1,                       //Account type 1-credit account
+                "coin_symbol":"EOS",                    //Trading Token
+                "currency_symbol":"USDT",               //Pricing Token
+                "order_side":2,                         //Trading side，1-buy，2-Sell
+                "order_type":2,                         //order type，2-limit order
+                "price":"0.00900000",                   //order price
+                "amount":"1.00000000",                  //order amount
+                "money":"0.00900000",                   //order money
+                "deal_price":"0.00900000",              //成交均价
+                "deal_amount":"1.00000000",             //deal amount
+                "deal_money":"0.00900000",              //deal money
+                "deal_percent":"100%",                  //deal percentage
+                "status":3                               //Status, -1-fail, 0,1-to be dealt, 2-dealt partly, 3-dealt totally, 4- cancelled partly, 5-cancelled totally, 6-to be cancelled
+            }
+        ]
+    },
+    "cmd":"orderpending/pendingHistoryList"
+}
+```
+
+
+### The credit order
+POST https://api.bibox.com/v1/orderpending
+
+Request parameter
+
+| Name        | Necessary or not | Type   | Description | Default  | Value Range |
+| ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
+| id     | true  | string |  order id   |       |      |
+| account_type     | true  | integer |  Account type   |       |  1-credit account        |
+
+
+POST request method: orderpending/order
+
+The description of return result
+```
+{
+    "result":{
+        "id":"4631142976192513",
+         "createdAt": 1512756997000,
+         "account_type":1,                       //Account type 1-credit account
+         "pair":"EOS_USDT",                      //Trading pair
+         "coin_symbol":"EOS",                    //Trading Token
+         "currency_symbol":"USDT",               //Pricing Token
+         "order_side":2,                         //Trading side，1-buy，2-Sell
+         "order_type":2,                         //order type，2-limit order
+         "price":"0.00900000",                   //order price
+         "amount":"1.00000000",                  //order amount
+         "money":"0.00900000",                   //order money
+         "deal_amount":"0.00000000",             //deal amount
+         "deal_percent":"0.00%",                 //deal percentage
+         "unexecuted":"0.00000000",              //unexecuted amount
+         "status":1                              //Status, -1-fail, 0,1-to be dealt, 2-dealt partly, 3-dealt totally, 4- cancelled partly, 5-cancelled totally, 6-to be cancelled
+    },
+    "cmd":"orderpending/order"
+}
+```
+Example 
+```
+// Request
+{
+    "cmd": "orderpending/order",
+    "body": {
+        "id": "4631142976192513"
+    }
+}
+
+// Response
+{
+    "result":{
+        "id":"4631142976192513",
+         "createdAt": 1512756997000,
+         "account_type":1,                        //Account type 1-credit account
+         "pair":"EOS_USDT",                       //Trading pair
+         "coin_symbol":"EOS",                     //Trading Token
+         "currency_symbol":"USDT",                //Pricing Token
+         "order_side":2,                          //Trading side，1-buy，2-Sell
+         "order_type":2,                          //order type，2-limit order
+         "price":"4",                             //order price
+         "amount":"1",                            //order amount
+         "money":"4",                             //order money
+         "deal_amount":"0.00000000",              //deal amount
+         "unexecuted":"0.00000000",               //unexecuted amount
+         "status":1                               //Status, -1-fail, 0,1-to be dealt, 2-dealt partly, 3-dealt totally, 4- cancelled partly, 5-cancelled totally, 6-to be cancelled
+    },
+    "cmd":"orderpending/order"
+}
+```
+
+### The dealed  credit order history
+POST https://api.bibox.com/v1/orderpending
+
+Request parameter
+
+| Name        | Necessary or not | Type   | Description | Default  | Value Range |
+| ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
+| pair     | false  | string |  Trading pair   |       |   EOS_USDT, BTC_USDT, ...       |
+| account_type     | true  | integer |  Account type   |       |  1-credit account        |
+| order_side     | false  | integer |  Trading side   |       |  1-buy，2-Sell        |
+| coin_symbol     | false  | string |  Trading Token   |       |  EOS, ...        |
+| currency_symbol     | false  | string |  Pricing Token   |       |  USDT        |
+| page     | true  | integer |  The page number   |       |  from the page 1    |
+| size     | true  | integer |  the amount in one page   |       |  1-50    |
+
+
+POST request method: orderpending/orderHistoryList
+
+The description of return result
+```
+{
+    "result":{
+        "count":1,
+        "page":1,               //The page number
+        "items":[               //
+            {
+                "id":"4631142976192513",
+                "createdAt": 1512756997000,
+                "account_type":1,                           //Account type 1-credit account
+                "coin_symbol":"EOS",                        //Trading Token
+                "currency_symbol":"USDT",                   //Pricing Token
+                "order_side":2,                             //Trading side，1-buy，2-Sell
+                "order_type":2,                             //order type，2-limit order
+                "price":"4",                                //deal price
+                "amount":"1.00000000",                      //deal amount
+                "money": "4",                               //deal money
+                "fee":0                                     //fee
+            }
+        ]
+    },
+    "cmd":"orderpending/orderHistoryList"
+}
+```
+Example 
+```
+// Request
+{
+    "cmd": "orderpending/orderHistoryList",
+    "body": {
+        "account_type": 1,
+        "order_side": 2,
+        "page": 1,
+        "size": 10,
+        "coin_symbol": "EOS",
+        "currency_symbol": "USDT"
+    }
+}
+
+// Response
+{
+    "result":{
+        "count":1,
+        "page":1,               //The page number
+        "items":[               
+            {
+                "id":"4631142976192513",
+                "createdAt": 1512756997000,
+                "account_type":1,                   //Account type 1-credit account
+                "coin_symbol":"EOS",                //Trading Token
+                "currency_symbol":"USDT",           //Pricing Token
+                "order_side":2,                     //Trading side，1-buy，2-Sell
+                "order_type":2,                     //order type，2-limit order
+                "price":"4",                        //deal price
+                "amount":"1",                       //deal amount
+                "money":"4",                        //deal money
+                "fee":0                             //fee 
+            }
+        ]
+    },
+    "cmd":"orderpending/orderHistoryList"
+}
+```
+
+
+# Transfer Assets
+## Query assets( apikey)
+### Main assets 
+* POST https://api.bibox.com/v1/transfer
+
+Request parameter
+
+| Name        | Necessary or not | Type   | Description | Default  | Value Range |
+| ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
+| select     | false  | integer |  integer  | View or not the asset details      | 0-The total assets of all tokens, 1-the asset details of all tokens |
+
+POST request method: transfer/mainAssets
+
+The description of return result
+```
+{
+    "result":[
+        {
+            "result":{
+                "total_btc":"0.00034073",                    //The total assets of all tokens, equivalent to BTC
+                "total_cny":"18.44",                         //The total assets of all tokens, equivalent to CNY
+                "total_usd":"2.66",                          //The total assets of all tokens, equivalent to USD
+                "assets_list":[                              //The asset details of tokens
+                    {
+                        "coin_symbol":"BIX",                 //tokens
+                        "BTCValue":"0.00000000",             //equivalent to BTC
+                        "CNYValue":"0.00",                   //equivalent to CNY
+                        "USDValue":"0.00",                   //equivalent to USD
+                        "balance":"0.00005540",              //Available
+                        "freeze":"0.00000000"                //Freeze
+                    },
+                    ...
+                ]
+            },
+            "cmd":"transfer/mainAssets"
+        }
+    ]
+}
+```
+
+Example 
+```
+// Request
+{
+    "cmd":"transfer/mainAssets",
+    "body":{
+        "select":1
+    }
+}
+// Response success
+{
+    "result":[
+        {
+            "result":{
+                "total_btc":"0.00034073",                    //The total assets of all tokens, equivalent to BTC
+                "total_cny":"18.44",                         //The total assets of all tokens, equivalent to CNY
+                "total_usd":"2.66",                          //The total assets of all tokens, equivalent to USD
+                "assets_list":[                              //The asset details of tokens
+                    {
+                        "coin_symbol":"BIX",                 //tokens
+                        "BTCValue":"0.00000000",             //equivalent to BTC
+                        "CNYValue":"0.00",                   //equivalent to CNY
+                        "USDValue":"0.00",                   //equivalent to USD
+                        "balance":"0.00005540",              //Available
+                        "freeze":"0.00000000"                //Freeze
+                    },
+                    ...
+                ]
+            },
+            "cmd":"transfer/mainAssets"
+        }
+    ]
+}
+```
+
+### [Spot Assets](###Spot-account-asset)
+
+### [Contract Assets](https://github.com/Biboxcom/API_Docs_en/wiki/REST_API_Reference_C#check-contract-funds)
+
+### Credit Assets
+* POST https://api.bibox.com/v1/transfer
+
+Request parameter
+
+| Name        | Necessary or not | Type   | Description | Default  | Value Range |
+| ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
+| select     | false  | integer |  View or not the asset details   |       | 0-The total assets of all tokens, 1-the asset details of all tokens |
+
+POST request method: transfer/creditAssets
+
+The description of return result
+```
+{
+    "result":[
+        {
+            "result":{
+                "total_btc":"0.00063800",          //The total assets of all tokens, equivalent to BTC
+                "total_cny":"34.55",               //The total assets of all tokens, equivalent to CNY
+                "total_usd":"5.00",                //The total assets of all tokens, equivalent to USD
+                "assets_list":[
+                    {
+                        "balance":"0.00000000",    //Available
+                        "freeze":"0.00000000",     //Freeze
+                        "BTCValue":"0.00000000",   //equivalent to BTC
+                        "CNYValue":"0.00",         //equivalent to RMB
+                        "USDValue":"0.00",         //equivalent to USD
+                        "pair":"EOS_USDT",         //Trading pair
+                        "coin_symbol":"EOS"        //tokens
+                    },
+                    {
+                        "coin_symbol":"USDT",
+                        "pair":"EOS_USDT",
+                        "BTCValue":"0.00063800",
+                        "CNYValue":"34.55",
+                        "USDValue":"5.00",
+                        "balance":"5.00000000",
+                        "freeze":"0.00000000"
+                    }
+                ]
+            },
+            "cmd":"transfer/creditAssets"
+        }
+    ]
+}
+```
+
+Example 
+```
+// Request
+{
+    "cmd":"transfer/creditAssets",
+    "body":{
+
+    }
+}
+// Response success
+{
+    "result":[
+        {
+            "result":{
+                "total_btc":"0.00063800",          //The total assets of all tokens, equivalent to BTC
+                "total_cny":"34.55",               //The total assets of all tokens, equivalent to CNY
+                "total_usd":"5.00",                //The total assets of all tokens, equivalent to USD
+                "assets_list":[
+                    {
+                        "balance":"0.00000000",    //Available
+                        "freeze":"0.00000000",     //Freeze
+                        "BTCValue":"0.00000000",   //equivalent to BTC
+                        "CNYValue":"0.00",         //equivalent to RMB
+                        "USDValue":"0.00",         //equivalent to USD
+                        "pair":"EOS_USDT",         //Trading pair
+                        "coin_symbol":"EOS"        //tokens
+                    },
+                    {
+                        "coin_symbol":"USDT",
+                        "pair":"EOS_USDT",
+                        "BTCValue":"0.00063800",
+                        "CNYValue":"34.55",
+                        "USDValue":"5.00",
+                        "balance":"5.00000000",
+                        "freeze":"0.00000000"
+                    },
+                    ...
+                ]
+            },
+            "cmd":"transfer/creditAssets"
+        }
+    ]
+}
+```
+
+## Main Assets And Spot Assets(needs apikey)
+### Main assets transfer to spot assets
+* POST https://api.bibox.com/v2/assets/transfer/spot
+
+Request parameter
+
+| Name        | Necessary or not | Type   | Description | Default  | Value Range |
+| ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
+| symbol | true | string | Trading pair | ---- | EOS,BTC... |
+| amount | true | double | transfer amount | ---- | > 0 |
+| type | true | integer | transfer type | ---- | 0 main assets -> spot assets; 1 spot assets -> main assets |
+
+The description of return result
+```
+{
+    "result":{
+        "id":"39030177501581312",
+        "state":0                       // success
+    }
+}
+```
+
+Example 
+```
+// Request
+param: {
+    "symbol":"EOS",
+    "amount":0.12912342,
+    "type":0
+}
+{
+    body: JSON.stringify(param),
+    apikey: yourApiKey,
+    sign:  'param sign'
+}
+
+// Response success
+{
+    "result":{
+        "id":"39030177501581312",
+        "state":0                       //  0 success, other fail;
+    }
+}
+// Response fail
+{
+    "error":{
+        "code":"2027",
+        "msg":"账户余额不足"
+    }
+}
+```
+
+
+## Main Assets Transfer to Credit Assets(needs apikey)
+
+### Main assets to credit assets
+* POST https://api.bibox.com/v1/credit
+
+Request parameter
+
+| Name        | Necessary or not | Type   | Description | Default  | Value Range |
+| ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
+| coin_symbol | true | string | tokens | ---- | EOS,BTC... |
+| amount | true | double | transfer amount | ---- | > 0 |
+| pair | true | string | Trading pair | ---- | EOS_USDT,BTC_USDT... |
+
+
+POST method: transferAssets/base2credit
+The description of return result
+```
+{
+    "result":[
+        {
+            "result":"操作成功",
+            "cmd":"transferAssets/base2credit"
+        }
+    ]
+}
+```
+
+Example 
+```
+// Request
+{
+    "cmd":"transferAssets/base2credit",
+    "body":{
+        "coin_symbol":"USDT",
+        "amount":5,
+        "pair":"EOS_USDT"
+    }
+}
+
+// Response success
+{
+    "result":[
+        {
+            "result":"操作成功",
+            "cmd":"transferAssets/base2credit"
+        }
+    ]
+}
+```
+
+### Credit assets transfer to main assets
+* POST https://api.bibox.com/v1/credit
+
+Request parameter
+
+| Name        | Necessary or not | Type   | Description | Default  | Value Range |
+| ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
+| coin_symbol | true | string | tokens | ---- | EOS,BTC... |
+| amount | true | double | amount | ---- | > 0 |
+| pair | true | string | Trading pair | ---- | EOS_USDT,BTC_USDT...Trading pair |
+
+POST method: transferAssets/credit2base
+The description of return result
+```
+{
+    "result":[
+        {
+            "result":"操作成功",
+            "cmd":"transferAssets/credit2base"
+        }
+    ]
+}
+```
+
+Example 
+```
+// Request
+{
+    "cmd":"transferAssets/credit2base",
+    "body":{
+        "coin_symbol":"USDT",
+        "amount":5,
+        "pair":"EOS_USDT"
+    }
+}
+
+// Response success
+{
+    "result":[
+        {
+            "result":"操作成功",
+            "cmd":"transferAssets/credit2base"
+        }
+    ]
+}
+```
+
+## Main Assets Transfer to Contract Assets(need apikey)
+
+### [Main Assets Transfer to Contract Assets ](https://github.com/Biboxcom/API_Docs_en/wiki/REST_API_Reference_C#check-contract-funds)
+
