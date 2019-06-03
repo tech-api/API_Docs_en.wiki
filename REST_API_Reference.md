@@ -1173,7 +1173,7 @@ Request parameter
 
 | Name        | Necessary or not | Type   | Description | Default  | Value Range |
 | ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
-| orders_id     | true  | integer |  order id   |       |   |
+| orders_id     | true  | string |  order id   |       |   |
 
 POST request method: orderpending/cancelTrade
 
@@ -1192,7 +1192,7 @@ Example
     "cmd": "orderpending/cancelTrade",
     "index": 12345,
     "body": {
-        "orders_id": 12345
+        "orders_id": "8588285380268971"
     }
 }
 
