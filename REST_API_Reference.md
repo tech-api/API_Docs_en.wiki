@@ -1136,7 +1136,7 @@ POST request method: orderpending/trade
 The description of return result
 ```
 {
-    "result": 34,     //order id
+    "result": "100055558128036",     //order id
     "index": 12345,   //user defined random index
     "cmd":"orderpending/trade"
 }
@@ -1159,7 +1159,7 @@ Example
 
 // Response
 {
-    "result": 34,     //order id
+    "result": "100055558128036",     //order id
     "index": 12345,   //random index, specific one in a batch
     "cmd":"orderpending/trade"
 }
@@ -1231,7 +1231,7 @@ The description of return result
         "page":1,
         "items":[
             {
-                "id":159,
+                "id":"100055558128036",
                 "createdAt": 1512756997000,
                 "account_type":0,  
                 "coin_symbol":"LTC",                    //Trading Token
@@ -1273,7 +1273,7 @@ Example
         "page":1,
         "items":[
             {
-                "id":159,
+                "id":"100055558128036",
                 "createdAt": 1512756997000,
                 "account_type":0,
                 "coin_symbol":"LTC", 
@@ -1321,7 +1321,7 @@ The description of return result
         "page":1,
         "items":[
             {
-                "id":159,
+                "id":"100055558128036",
                 "createdAt": 1512756997000,
                 "account_type":0,  
                 "coin_symbol":"LTC",                    //Trading Token
@@ -1363,7 +1363,7 @@ Example
         "page":1,
         "items":[
             {
-                "id":159,
+                "id":"100055558128036",
                 "createdAt": 1512756997000,
                 "account_type":0, 
                 "coin_symbol":"LTC",
@@ -1393,7 +1393,7 @@ Request parameter
 
 | Name        | Necessary or not | Type   | Description | Default  | Value Range |
 | ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
-| id     | true  | integer |  order id   |       |      |
+| id     | true  | string |  order id   |       |      |
 | account_type     | true  | integer |  Account type   |       |  0-spot account         |
 
 
@@ -1403,7 +1403,7 @@ The description of return result
 ```
 {
     "result":{
-        "id":159,
+        "id":"100055558128036",
         "createdAt": 1512756997000,
         "account_type":0,  
         "coin_symbol":"LTC",                    //Trading Token
@@ -1427,14 +1427,14 @@ Example
 {
     "cmd": "orderpending/order",
     "body": {
-        "id": 159
+        "id": "100055558128036"
     }
 }
 
 // Response
 {
     "result":{
-        "id":159,
+        "id":"100055558128036",
          "createdAt": 1512756997000,
          "account_type":0,
          "pair":"LTC_BTC",
@@ -1480,7 +1480,7 @@ The description of return result
         "page":1, 
         "items":[ 
             {
-                "id":228,
+                "id":"100055558128036",
                 "createdAt": 1512756997000,
                 "account_type":0,
                 "coin_symbol":"LTC",
@@ -1519,7 +1519,7 @@ Example
         "page":1,
         "items":[ 
             {
-                "id":228,
+                "id":"100055558128036",
                 "createdAt": 1512756997000,
                 "account_type":0,
                 "coin_symbol":"LTC",
