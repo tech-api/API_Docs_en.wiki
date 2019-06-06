@@ -278,7 +278,7 @@ The description of return result
                         "order_type":2,
                         "contract":3, // number of orders
                         "order_from":1,
-                        "status":1, // 0,1:uncompleted 2:partly completed
+                        "status":1, // 0,1:uncompleted; 2:partly completed; 3:completed; 4: partly cancel; 5 cancel completed; 6,7 system cancel;
                         "price":"136.0000", // order price
                         "price_deal":"0.0000", // average transaction price
                         "deal_count":0, 
@@ -388,7 +388,7 @@ The description of return result
                 "fee_rate_maker":0, 
                 "fee_rate_taker":0, 
                 "order_from":1,
-                "status":0, // 0,1:uncompleted 2:partly completed
+                "status":0, // 0,1:uncompleted; 2:partly completed; 3:completed; 4: partly cancel; 5 cancel completed; 6,7 system cancel;
                 "price_deal":0, // average transaction price
                 "contract_deal":0, // number of completed orders
                 "deal_count":0,
@@ -478,7 +478,7 @@ The description of return result
                    "fee_rate_maker":0, 
                    "fee_rate_taker":0, 
                    "order_from":1,
-                   "status":0, // 0,1:uncompleted 2:partly completed
+                   "status":0, // 0,1:uncompleted; 2:partly completed; 3:completed; 4: partly cancel; 5 cancel completed; 6,7 system cancel;
                    "price_deal":0, // average transaction price
                    "contract_deal":0, // number of completed orders
                    "deal_count":0,
@@ -843,7 +843,7 @@ The description of return result
                     "order_type":2, // 1:market price 2:limited price
                     "contract":3, // Cont
                     "order_from":1,
-                    "status":1, // 0,1:uncompleted, 2:partly completed, greater than 3:completed
+                    "status":1, // 0,1:uncompleted; 2:partly completed; 3:completed; 4: partly cancel; 5 cancel completed; 6,7 system cancel;
                     "price":"136.0000", // order price 
                     "price_deal":"0.0000", // average transaction price
                     "deal_count":0, 
@@ -1018,7 +1018,7 @@ The description of return result
                     "order_type":2,
                     "contract":3, // contract
                     "order_from":1,
-                    "status":1, // 0,1:uncompleted, 2:partly completed, greater than 3:completed
+                    "status":1, // 0,1:uncompleted; 2:partly completed; 3:completed; 4: partly cancel; 5 cancel completed; 6,7 system cancel;
                     "price":"136.0000", // order price
                     "price_deal":"0.0000", // average transaction price
                     "deal_count":0, 
