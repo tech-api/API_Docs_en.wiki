@@ -25,6 +25,7 @@
     - [cancel an order](#cancel-an-order)
     - [The current order list](#the-current-order-list)
     - [The order history](#the-order-history)
+    - [The order history detail](#the-order-history-detail)
     - [The order](#the-order)
     - [The dealed order history](#the-dealed-order-history)
 
@@ -1382,6 +1383,82 @@ Example
         ]
     },
     "cmd":"orderpending/pendingHistoryList"
+}
+```
+
+
+### The order history detail
+POST https://api.bibox.com/v1/orderpending
+
+Request parameter
+
+| Name        | Necessary or not | Type   | Description | Default  | Value Range |
+| ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
+| id     | true  | string |  order id   |       |      |
+| account_type     | true  | integer |  Account type   |       |  0-spot account         |
+
+
+POST request method: orderpending/orderDetail
+
+The description of return result
+```
+{
+    "result":{
+        "sum":"0.00588746",                   // sum of amount
+        "orderList":[
+            {
+                "id":"2251799813844119243",   //deal id
+                "createdAt":1561007144000,    //deal timestamp 
+                "account_type":0,             //spot account
+                "coin_symbol":"KAT",          //Trading Token
+                "currency_symbol":"ETH",      //Pricing Token
+                "order_side":2,               //Trading side 1-Buy, 2-Sell
+                "order_type":2,               //2-limit order
+                "price":"0.00001183",         //order price
+                "amount":"497.6722",          //order amount
+                "money":"0.00588746",         //currency amount (price * amount)
+                "fee":"0.00000000",           //fee amount
+                "pay_bix":0,                  //pay bix for fee
+                "fee_symbol":"ETH"            //fee token symbol
+            }
+        ]
+    },
+    "cmd":"orderpending/orderDetail"
+}
+```
+Example
+```
+// Request
+{
+    "cmd": "orderpending/orderDetail",
+    "body": {
+        "id": "11221615825364891"      // order id
+    }
+}
+
+// Response
+{
+    "result":{
+        "sum":"0.00588746",                   // sum of amount
+        "orderList":[
+            {
+                "id":"2251799813844119243",   //
+                "createdAt":1561007144000,    //deal timestamp 
+                "account_type":0,             //spot account
+                "coin_symbol":"KAT",          //Trading Token
+                "currency_symbol":"ETH",      //Pricing Token
+                "order_side":2,               //Trading side 1-Buy, 2-Sell
+                "order_type":2,               //2-limit order
+                "price":"0.00001183",         //order price
+                "amount":"497.6722",          //order amount
+                "money":"0.00588746",         //currency amount (price * amount)
+                "fee":"0.00000000",           //fee amount
+                "pay_bix":0,                  //pay bix for fee
+                "fee_symbol":"ETH"            //fee token symbol
+            }
+        ]
+    },
+    "cmd":"orderpending/orderDetail"
 }
 ```
 
