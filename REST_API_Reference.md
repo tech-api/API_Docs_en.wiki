@@ -1181,7 +1181,7 @@ POST request method: orderpending/cancelTrade
 The description of return result
 ```
 {
-    "result":"cancelling",
+    "result":"OK",    //Note: This result only indicates that the server received the cancelling request, and the cancelling result can query the order record
     "index": 12345,   //random index, specific one in a batch
     "cmd":"orderpending/cancelTrade"
 }
@@ -1199,7 +1199,7 @@ Example
 
 // Response
 {
-    "result":"cancelling",
+    "result":"OK",
     "index": 12345,
     "cmd":"orderpending/cancelTrade"
 }
@@ -1419,7 +1419,8 @@ The description of return result
                 "money":"0.00588746",         //currency amount (price * amount)
                 "fee":"0.00000000",           //fee amount
                 "pay_bix":0,                  //pay bix for fee
-                "fee_symbol":"ETH"            //fee token symbol
+                "fee_symbol":"ETH",           //fee token symbol
+                "relay_id":"11221615825364891" // order id
             }
         ]
     },
@@ -1454,7 +1455,8 @@ Example
                 "money":"0.00588746",         //currency amount (price * amount)
                 "fee":"0.00000000",           //fee amount
                 "pay_bix":0,                  //pay bix for fee
-                "fee_symbol":"ETH"            //fee token symbol
+                "fee_symbol":"ETH",           //fee token symbol
+                "relay_id":"11221615825364891" // order id
             }
         ]
     },

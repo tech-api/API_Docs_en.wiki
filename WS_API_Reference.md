@@ -728,7 +728,7 @@ History of orders
      "data_type":1,
      "data":{
          "history":{                                    //Type of History orders
-             "id":228,
+             "id":"123432223346763",
              "createdAt": 1512756997000,
              "account_type":0,
              "coin_symbol":"LTC",
@@ -738,6 +738,7 @@ History of orders
              "price":"0.00886500", 
              "amount":"1.00000000",
              "money":"0.00886500",
+             "relay_id":"11221615825364891",            // Order id
              "fee":0
          }
      }
