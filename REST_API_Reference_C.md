@@ -13,10 +13,10 @@
   - [cancel multiple orders](#cancel-multiple-orders)
   - [cancel 1000 orders](#cancel-1000-orders)
   - [adjust contract leverage](#adjust-contract-leverage)
+  - [adjust contract margin](#adjust-contract-margin)
   - [transfer funds from master account to contract account](#transfer-funds-from-master-account-to-contract-account)
   - [check uncompleted orders through order number](#check-uncompleted-orders-through-order-number)
   - [check transaction records in the market](#check-transaction-records-in-the-market)
-  - [check uncompleted orders through order number](#check-uncompleted-orders-through-order-number-1)
   - [check personal transaction record](#check-personal-transaction-record)
 
 
@@ -710,8 +710,9 @@ Request parameter
 
 | Parameter Namke | Necessary or not| Type | Description | Default | Value Range|
 | ----------- | ---- | ---- | ------------ | ---- | ---- | 
-| pair | false | string | Contract symbol |  | 4BTC_USDT,4ETH_USDT, ... |
+| pair | true | string | Contract symbol |  | 4BTC_USDT,4ETH_USDT, ... |
 | leverage | true | integer | leverage |  | cross margin:0, fixed margin:1,2,... |
+| cross | true | integer | cross flag |  | cross: 1, fixed: 0 |
 
 POST request method：order/changeLeverage
 
@@ -775,6 +776,77 @@ example
 }
 ```
 
+### adjust contract margin 
+POST https://api.bibox.com/v1/ctrade
+
+Request parameter
+
+| Parameter Namke | Necessary or not| Type | Description | Default | Value Range|
+| ----------- | ---- | ---- | ------------ | ---- | ---- | 
+| pair | true | string | Contract symbol |  | 4BTC_USDT,4ETH_USDT, ... |
+| margin | true | integer |increase or reduce margin |  |increase: margin>=0.5; reduce: margin <=-0.5 |
+
+POST request method：order/changeMargin
+
+The description of return result
+```
+{
+    "result":[
+        {
+            "result":{
+                "coin_symbol":"USDT",
+                "pair":"4ETH_USDT",       // contract symbol 
+                "contract":5,             // position size
+                "margin":"1.1316",        // margin
+                "profit":"-1.2912",       // Cumulative profit
+                "price":"135.8000",       // average price of opening position
+                "order_side":1,           // position side: 1long, 2short
+                "price_force":"113.8457", // forced liquidation price
+                "leverage":6,             // 0:cross-margin, others: fixed leverage
+                "icontract_up":0,         // uncompleted Cont of limit order in long position
+                "icontract_down":0        // uncompleted Cont of limit order in short position
+            },
+            "cmd":"order/changeMargin"
+        }
+    ]
+}
+```
+example
+```
+// Request
+{
+    "cmd":"order/changeMargin",
+    "body":{
+        "pair": "4ETH_USDT",
+        "margin": 4
+    },
+    "index":13
+}
+
+// Response
+{
+    "result":[
+        {
+            "result":{
+                "coin_symbol":"USDT",
+                "pair":"4ETH_USDT",       // contract symbol 
+                "contract":5,             // position size
+                "margin":"1.1316",        // margin
+                "profit":"-1.2912",       // Cumulative profit
+                "price":"135.8000",       // average price of opening position
+                "order_side":1,           // position side: 1long, 2short
+                "price_force":"113.8457", // forced liquidation price
+                "leverage":6,             // 0:cross-margin, others: fixed leverage
+                "icontract_up":0,         // uncompleted Cont of limit order in long position
+                "icontract_down":0        // uncompleted Cont of limit order in short position
+            },
+            "cmd":"order/changeMargin",
+            "index":13
+        }
+    ]
+}
+```
+
 ### transfer funds from master account to contract account
 POST https://api.bibox.com/v1/ctrade
 
@@ -817,107 +889,6 @@ example
     ]
 }
 ```
-
-### check uncompleted orders through order number
-POST https://api.bibox.com/v1/cquery
-
-Request parameter
-
-| Parameter Namke | Necessary or not| Type | Description | Default | Value Range|
-| ----------- | ---- | ---- | ------------ | ---- | ---- | 
-| ids | true | integer array | order id |  |  |
-
-POST request method：query/orderPendingByIDs
-
-The description of return result
-```
-{
-    "result":[
-        {
-            "result":[
-                {
-                    "id":491168, // order id
-                    "coin_symbol":"USDT",
-                    "pair":"4ETH_USDT", // Contract symbol
-                    "order_side":1, // position side: 1long, 2short
-                    "order_type":2, // 1:market price 2:limited price
-                    "contract":3, // Cont
-                    "order_from":1,
-                    "status":1, // 0,1:uncompleted; 2:partly completed; 3:completed; 4: partly cancel; 5 cancel completed; 6,7 system cancel;
-                    "price":"136.0000", // order price 
-                    "price_deal":"0.0000", // average transaction price
-                    "deal_count":0, 
-                    "contract_deal":0, // number of completed orders
-                    "createdAt":"2019-02-20T02:01:46.000Z",
-                    "updatedAt":"2019-02-20T02:01:46.000Z"
-                },
-                ...
-            ],
-            "cmd":"query/orderPendingByIDs",
-            "index":13
-        }
-    ]
-}
-```
-example
-```
-// Request
-{
-    "cmd":"query/orderPendingByIDs",
-    "body":{
-        "ids":[
-            491168,
-            2
-        ]
-    },
-    "index":13
-}
-
-// Response
-{
-    "result":[
-        {
-            "result":[
-                {
-                    "id":491168, 
-                    "coin_symbol":"USDT",
-                    "pair":"4ETH_USDT", 
-                    "order_side":1, 
-                    "order_type":2,
-                    "contract":3, 
-                    "order_from":1,
-                    "status":1, 
-                    "price":"136.0000", 
-                    "price_deal":"0.0000", 
-                    "deal_count":0, 
-                    "contract_deal":0, 
-                    "createdAt":"2019-02-20T02:01:46.000Z",
-                    "updatedAt":"2019-02-20T02:01:46.000Z"
-                },
-                {
-                    "id":2,
-                    "coin_symbol":"USDT",
-                    "pair":"4BTC_USDT",
-                    "order_side":1,
-                    "order_type":2,
-                    "contract":1,
-                    "order_from":1,
-                    "status":3,
-                    "price":"3622.0000",
-                    "price_deal":"3622.0000",
-                    "deal_count":1,
-                    "contract_deal":1,
-                    "createdAt":"2019-02-15T13:10:27.000Z",
-                    "updatedAt":"2019-02-15T13:10:45.000Z"
-                }
-            ],
-            "cmd":"query/orderPendingByIDs",
-            "index":13
-        }
-    ]
-}
-```
-
 ### check transaction records in the market
 POST https://api.bibox.com/v1/cquery
 
