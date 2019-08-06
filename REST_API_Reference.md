@@ -781,8 +781,8 @@ Request parameter
 | ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
 | coin_symbol     | true  | string |  withdraw Token   |       |  BIX, ETH, ...        |
 | amount     | true  | double |  withdraw amount   |       |          |
-| totp_code     | true  | integer |  google code  |       |        |
-| trade_pwd     | true  | string |  trade password   |       |        |
+| totp_code     | false  | integer |  google code  |       |  New address required,Old address ignored     |
+| trade_pwd     | false  | string |  trade password   |       | New address required,Old address ignored       |
 | addr     | true  | string |  withdraw address   |       |         |
 | addr_remark     | true  | string |  the remark of withdraw address   |       |        |
 | memo     | false  | string |  withdraw tag   |       |  memo is required for some tokens, such as EOS    |
