@@ -18,6 +18,9 @@
   - [check uncompleted orders through order number](#check-uncompleted-orders-through-order-number)
   - [check transaction records in the market](#check-transaction-records-in-the-market)
   - [check personal transaction record](#check-personal-transaction-record)
+  - [query contract value(apikey not required)](#query-contract-value-apikey-not-required)
+  - [query contract leverage info(apikey not required)](#query-contract-leverage-info-apikey-not-required)
+  - [query contract open limit once((apikey not required))](#query-contract-open-limit-once-apikey-not-required)
 
 
 ## contract account information (apikey required)
@@ -891,7 +894,6 @@ example
 }
 ```
 ### check transaction records in the market
-POST https://api.bibox.com/v1/cquery
 
 GET https://api.bibox.com/v1/cquery?cmd=deals&&pair=?&&size=?
 
@@ -902,13 +904,11 @@ Request parameter
 | pair | true | String | Contract symbol |  | 4BTC_USDT,4ETH_USDT,... |
 | size | true | integer | return number|  | 1,2,... |
 
-POST request method：deals/get
 
 The description of return result
 ```
 {
-    "result":[
-        {
+    "result":{
             "result":[
                 {
                     "pair":"4BTC_USDT", // contract symbol
@@ -921,8 +921,7 @@ The description of return result
             ],
             "cmd":"deals/get",
             "index":13
-        }
-    ]
+    }
 }
 ```
 example
@@ -939,7 +938,7 @@ example
 
 // Response
 {
-    "result":[
+    "result":
         {
             "result":[
                 {
@@ -961,7 +960,6 @@ example
             "cmd":"deals/get",
             "index":13
         }
-    ]
 }
 ```
 
@@ -1092,8 +1090,8 @@ The description of return result
                     {
                         "id":236343,
                         "coin_symbol":"USDT", 
-                        "pair":"4BTC_USDT", // contract symbol
-                        "type":2, // 1open position, 2liquidation, 3forced liquidation, 4cover position
+                        "pair":"4BTC_USDT",    // contract symbol
+                        "type":2,             // 1open position, 2liquidation, 3forced liquidation, 4cover position
                         "order_side":2, // 1long, 2short
                         "price_open":"3999.0000", // order pirce
                         "price":"3964.5800", // average price of opening position
@@ -1155,5 +1153,135 @@ example
             "cmd":"query/orderList"
         }
     ]
+}
+```
+### query contract value (apikey not required)
+
+GET https://api.bibox.com/v1/cquery?cmd=contractValue
+
+Request parameter： none
+
+The description of return result
+```
+{
+    "result":{
+        "result":[
+            {
+                "pair":"4BTC_USDT",  
+                "value":"0.0100000000", 
+                "coin_symbol":"BTC"
+            },
+           
+        ],
+        "cmd":"contractValue"
+    }
+}
+```
+ example https://api.bibox.com/v1/cquery?cmd=contractValue
+```
+// Response
+{
+    "result":[
+        {
+            "result":[
+                {
+                    "pair":"4BTC_USDT",       // contract symbol
+                    "value":"0.0100000000",   // contract value
+                    "coin_symbol":"BTC"   
+                },
+                ...
+            ],
+            "cmd":"query/contractValue",
+           "index":13
+        }
+    ]
+}
+```
+
+### query contract leverage info (apikey not required)
+
+GET https://api.bibox.com/v1/cquery?cmd=contractConfig
+
+Request parameter： none
+
+The description of return result
+```
+{
+    "result":{
+        "result":{
+            "cross_leverage":25,         // cross leverage
+            "leverage_max":50,           // max leverage 
+            "margin_rate_force":"0.01",  // margin rate force
+            "night_fee_rate":"0.0006",   // night fee rate
+            "hold_limit":{               // hold limit amount
+                "BTC":5000,
+                "ETH":150000,
+                "EOS":50000,
+                "LTC":35000,
+                "BCH":100000
+            }
+        },
+        "cmd":"contractConfig"
+    }
+}
+```
+example https://api.bibox.com/v1/cquery?cmd=contractConfig
+```
+// Response
+{
+    "result":{
+        "result":{
+            "cross_leverage":25,        // default cross leverage
+            "leverage_max":50,          // max leverage 
+            "margin_rate_force":"0.01", // margin rate force
+            "night_fee_rate":"0.0006",  // night fee rate
+            "hold_limit":{              // hold limit amount
+                "BTC":5000,
+                "ETH":150000,
+                "EOS":50000,
+                "LTC":35000,
+                "BCH":100000
+            }
+        },
+        "cmd":"contractConfig"
+    }
+}
+```
+
+### query contract open limit once (apikey not required)
+
+GET https://api.bibox.com/v1/cquery?cmd=openLimit
+
+Request parameter： none
+
+The description of return result
+```
+{
+    "result":{
+        "result":{
+            "BTC":5000,
+            "ETH":75000,
+            "EOS":75000,
+            "LTC":15000,
+            "BCH":15000
+        },
+        "cmd":"openLimit"
+    }
+}
+```
+example https://api.bibox.com/v1/cquery?cmd=openLimit
+```
+// Response
+{
+    "result":{
+        "result":{
+            "BTC":5000,
+            "ETH":75000,
+            "EOS":75000,
+            "LTC":15000,
+            "BCH":15000
+        },
+        "cmd":"openLimit"
+    }
 }
 ```
