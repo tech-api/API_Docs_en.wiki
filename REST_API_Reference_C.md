@@ -366,6 +366,7 @@ Request parameter
 | ----------- | ---- | ---- | ------------ | ---- | ---- | 
 | order_type | true | integer | order type|  | 1:market price 2:limited price |
 | leverage | true | integer | leverage |  | cross margin:0, fixed margin:1,2,... |
+| cross_leverage | false | integer | cross leverage | 25 |when leverage=0 and cross_leverage=1,2,...50 |
 | order_side | true | integer | position side|  | 1:long, 2:short |
 | price | true | string | order price |  | The numbers greater than 0|
 | contract | true | string | Cont |  | 1,2, ... |
@@ -415,6 +416,7 @@ example
         "contract":"1",
         "order_from":1,
         "leverage":50,
+        "cross_leverage": 25,
         "order_side":1
     }
 }
@@ -456,6 +458,7 @@ Request parameter
 | Parameter Namke | Necessary or not| Type | Description | Default | Value Range|
 | ----------- | ---- | ---- | ------------ | ---- | ---- | 
 | leverage | true | integer | leverage |  | cross margin:0, fixed margin:1,2,... |
+| cross_leverage | false | integer | cross leverage | 25 |when leverage=0 and cross_leverage=1,2,...50 |
 | order_side | true | integer | position side|  | 1:long, 2:short |
 | price | true | string | order price |  | The numbers greater than 0|
 | contract | true | string | Cont |  | 1,2, ... |
@@ -503,6 +506,7 @@ example
     "body":{
         "pair":"4ETH_USDT",
         "leverage":50,
+        "cross_leverage": 25,
         "arr":[
             {
                 "order_side":1,
