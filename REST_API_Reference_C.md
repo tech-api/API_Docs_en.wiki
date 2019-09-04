@@ -18,6 +18,7 @@
   - [check uncompleted orders through order number](#check-uncompleted-orders-through-order-number)
   - [check transaction records in the market](#check-transaction-records-in-the-market)
   - [check personal transaction record](#check-personal-transaction-record)
+  - [query order detail](#query-order-detail)
   - [query contract value(apikey not required)](#query-contract-value-apikey-not-required)
   - [query contract leverage info(apikey not required)](#query-contract-leverage-info-apikey-not-required)
   - [query contract open limit once((apikey not required))](#query-contract-open-limit-once-apikey-not-required)
@@ -29,7 +30,7 @@ POST https://api.bibox.com/v1/cquery
 
 Request parameter
 
-| Parameter Namke | Necessary or not| Type | Description | Default | Value Range|
+| Parameter Name | Necessary or not| Type | Description | Default | Value Range|
 | ----------- | ---- | ---- | ------------ | ---- | ---- |
 
 POST request method：query/assets
@@ -99,7 +100,7 @@ POST https://api.bibox.com/v1/cquery
 
 Request parameter
 
-| Parameter Namke | Necessary or not| Type | Description | Default | Value Range|
+| Parameter Name | Necessary or not| Type | Description | Default | Value Range|
 | ----------- | ---- | ---- | ------------ | ---- | ---- | 
 | pair | true | string | contract symbol |  | 4BTC_USDT,4ETH_USDT, ... |
 
@@ -168,7 +169,7 @@ POST https://api.bibox.com/v1/cquery
 
 Request parameter
 
-| Parameter Namke | Necessary or not| Type | Description | Default | Value Range|
+| Parameter Name | Necessary or not| Type | Description | Default | Value Range|
 | ----------- | ---- | ---- | ------------ | ---- | ---- | 
 | pair | true | string | Contract symbol |  | 4BTC_USDT,4ETH_USDT, ... |
 
@@ -256,7 +257,7 @@ POST https://api.bibox.com/v1/cquery
 
 Request parameter
 
-| Parameter Namke | Necessary or not| Type | Description | Default | Value Range|
+| Parameter Name | Necessary or not| Type | Description | Default | Value Range|
 | ----------- | ---- | ---- | ------------ | ---- | ---- | 
 | page | true | integer | page|  | 1,2, ... |
 | size | true | integer | number|  | 10,20, ... |
@@ -362,7 +363,7 @@ POST https://api.bibox.com/v1/ctrade
 
 Request parameter
 
-| Parameter Namke | Necessary or not| Type | Description | Default | Value Range|
+| Parameter Name | Necessary or not| Type | Description | Default | Value Range|
 | ----------- | ---- | ---- | ------------ | ---- | ---- | 
 | order_type | true | integer | order type|  | 1:market price 2:limited price |
 | leverage | true | integer | leverage |  | cross margin:0, fixed margin:1,2,... |
@@ -455,7 +456,7 @@ POST https://api.bibox.com/v1/ctrade
 
 Request parameter
 
-| Parameter Namke | Necessary or not| Type | Description | Default | Value Range|
+| Parameter Name | Necessary or not| Type | Description | Default | Value Range|
 | ----------- | ---- | ---- | ------------ | ---- | ---- | 
 | leverage | true | integer | leverage |  | cross margin:0, fixed margin:1,2,... |
 | cross_leverage | false | integer | cross leverage | 25 |when leverage=0 and cross_leverage=1,2,...50 |
@@ -577,7 +578,7 @@ POST https://api.bibox.com/v1/ctrade
 
 Request parameter
 
-| Parameter Namke | Necessary or not| Type | Description | Default | Value Range|
+| Parameter Name | Necessary or not| Type | Description | Default | Value Range|
 | ----------- | ---- | ---- | ------------ | ---- | ---- | 
 | order_id | true | integer | order id |  |  |
 
@@ -620,7 +621,7 @@ POST https://api.bibox.com/v1/ctrade
 
 Request parameter
 
-| Parameter Namke | Necessary or not| Type | Description | Default | Value Range|
+| Parameter Name | Necessary or not| Type | Description | Default | Value Range|
 | ----------- | ---- | ---- | ------------ | ---- | ---- | 
 | order_ids | true | integer | order number array |  |  |
 
@@ -669,7 +670,7 @@ POST https://api.bibox.com/v1/ctrade
 
 Request parameter
 
-| Parameter Namke | Necessary or not| Type | Description | Default | Value Range|
+| Parameter Name | Necessary or not| Type | Description | Default | Value Range|
 | ----------- | ---- | ---- | ------------ | ---- | ---- | 
 | pair | false | string | Contract symbol |  | 4BTC_USDT,4ETH_USDT, ... |
 
@@ -715,7 +716,7 @@ POST https://api.bibox.com/v1/ctrade
 
 Request parameter
 
-| Parameter Namke | Necessary or not| Type | Description | Default | Value Range|
+| Parameter Name | Necessary or not| Type | Description | Default | Value Range|
 | ----------- | ---- | ---- | ------------ | ---- | ---- | 
 | pair | true | string | Contract symbol |  | 4BTC_USDT,4ETH_USDT, ... |
 | leverage | true | integer | leverage |  | cross margin:0, fixed margin:1,2,... |
@@ -789,7 +790,7 @@ POST https://api.bibox.com/v1/ctrade
 
 Request parameter
 
-| Parameter Namke | Necessary or not| Type | Description | Default | Value Range|
+| Parameter Name | Necessary or not| Type | Description | Default | Value Range|
 | ----------- | ---- | ---- | ------------ | ---- | ---- | 
 | pair | true | string | Contract symbol |  | 4BTC_USDT,4ETH_USDT, ... |
 | margin | true | integer |increase or reduce margin |  |increase: margin>=0.5; reduce: margin <=-0.5 |
@@ -860,7 +861,7 @@ POST https://api.bibox.com/v1/ctrade
 
 Request parameter
 
-| Parameter Namke | Necessary or not| Type | Description | Default | Value Range|
+| Parameter Name | Necessary or not| Type | Description | Default | Value Range|
 | ----------- | ---- | ---- | ------------ | ---- | ---- | 
 | amount | true | integer | amount |  |  |
 
@@ -903,7 +904,7 @@ GET https://api.bibox.com/v1/cquery?cmd=deals&&pair=?&&size=?
 
 Request parameter
 
-| Parameter Namke | Necessary or not| Type | Description | Default | Value Range|
+| Parameter Name | Necessary or not| Type | Description | Default | Value Range|
 | ----------- | ---- | ---- | ------------ | ---- | ---- | 
 | pair | true | String | Contract symbol |  | 4BTC_USDT,4ETH_USDT,... |
 | size | true | integer | return number|  | 1,2,... |
@@ -972,7 +973,7 @@ POST https://api.bibox.com/v1/cquery
 
 Request parameter
 
-| Parameter Namke | Necessary or not| Type | Description | Default | Value Range|
+| Parameter Name | Necessary or not| Type | Description | Default | Value Range|
 | ----------- | ---- | ---- | ------------ | ---- | ---- | 
 | ids | true | integer array | order id |  | limit 50 |
 
@@ -1072,7 +1073,7 @@ POST https://api.bibox.com/v1/cquery
 
 Request parameter
 
-| Parameter Namke | Necessary or not| Type | Description | Default | Value Range|
+| Parameter Name | Necessary or not| Type | Description | Default | Value Range|
 | ----------- | ---- | ---- | ------------ | ---- | ---- | 
 | pair | true | String | contract symbol |  | 1,2,... |
 | size | true | integer | number|  | 1,2,... |
@@ -1159,6 +1160,98 @@ example
     ]
 }
 ```
+
+### query order detail
+POST https://api.bibox.com/v1/cquery
+
+Request parameter
+
+| Parameter Name | Necessary or not| Type | Description | Default | Value Range|
+| ----------- | ---- | ---- | ------------ | ---- | ---- | 
+| id | true | String | order id |  |  |
+
+
+POST request method：query/orderDetailByID
+
+Response
+```
+{
+    "result":[
+        {
+            "result":{
+                "items":[
+                   {
+                         "id":42,                  // order detail id
+                        "coin_symbol":"USDT",      // 
+                        "pair":"4BTC_USDT",        // Contract symbol
+                        "order_side":1,            // 1 long, 2short
+                        "contract":1,              // contract
+                        "order_from":1,            // 1web，2android，3ios， 6 apikey，
+                        "createdAt":"2019-08-13T08:22:25.000Z", // create time
+                        "updatedAt":"2019-08-13T08:22:26.000Z", 
+                        "price":"7029.9700",       // price
+                        "price_deal":"0.0000",     // deal price
+                        "fee":"0.0000",            // fee 
+                        "force_sub":0,             // 0:no sub; 1:wait for sub; 2: sub already
+                        "is_cancel":1,             // 0 normal 1: canceld order
+                        "is_maker":1,              // 0: taker; 1: maker; 
+                        "is_persist":1,            // 0: unpersist ; 1: persisted；
+                        "order_type":2             // 1:market price 2:limited price
+                    }
+                ],
+                "count":9,
+                "page":1
+            },
+            "cmd":"query/orderDetailByID"
+        }
+    ]
+}
+
+```
+example
+```
+// Request
+{
+    "cmd":"query/orderDetailByID",
+    "body":{
+        "id":"58", // order id
+    }
+}
+
+// Response
+{
+    "result":[
+        {
+            "result":{
+                "items":[
+                    {
+                         "id":42,                  // order detail id
+                        "coin_symbol":"USDT",      // 
+                        "pair":"4BTC_USDT",        // Contract symbol
+                        "order_side":1,            // 1 long, 2short
+                        "contract":1,              // contract
+                        "order_from":1,            // 1web，2android，3ios， 6 apikey，
+                        "createdAt":"2019-08-13T08:22:25.000Z", // create time
+                        "updatedAt":"2019-08-13T08:22:26.000Z", 
+                        "price":"7029.9700",       // price
+                        "price_deal":"0.0000",     // deal price
+                        "fee":"0.0000",            // fee 
+                        "force_sub":0,             // 0:no sub; 1:wait for sub; 2: sub already
+                        "is_cancel":1,             // 0 normal 1: canceld order
+                        "is_maker":1,              // 0: taker; 1: maker; 
+                        "is_persist":1,            // 0: unpersist ; 1: persisted；
+                        "order_type":2             // 1:market price 2:limited price
+                    }
+                ],
+                "count":9,
+                "page":1
+            },
+            "cmd":"query/orderDetailByID"
+        }
+    ]
+}
+```
+
 ### query contract value (apikey not required)
 
 GET https://api.bibox.com/v1/cquery?cmd=contractValue
