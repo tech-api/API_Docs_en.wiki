@@ -1192,10 +1192,8 @@ Response
                         "price":"7029.9700",       // price
                         "price_deal":"0.0000",     // deal price
                         "fee":"0.0000",            // fee 
-                        "force_sub":0,             // 0:no sub; 1:wait for sub; 2: sub already
                         "is_cancel":1,             // 0 normal 1: canceld order
                         "is_maker":1,              // 0: taker; 1: maker; 
-                        "is_persist":1,            // 0: unpersist ; 1: persisted；
                         "order_type":2             // 1:market price 2:limited price
                     }
                 ],
@@ -1236,10 +1234,8 @@ example
                         "price":"7029.9700",       // price
                         "price_deal":"0.0000",     // deal price
                         "fee":"0.0000",            // fee 
-                        "force_sub":0,             // 0:no sub; 1:wait for sub; 2: sub already
                         "is_cancel":1,             // 0 normal 1: canceld order
                         "is_maker":1,              // 0: taker; 1: maker; 
-                        "is_persist":1,            // 0: unpersist ; 1: persisted；
                         "order_type":2             // 1:market price 2:limited price
                     }
                 ],

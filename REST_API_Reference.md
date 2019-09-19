@@ -2802,15 +2802,26 @@ Example
 ```
 // Request
 param: {
-    "symbol":"EOS",
-    "amount":0.12912342,
-    "type":0
+    "type": 0,
+    "amount": "100",
+    "symbol": 'USDT'
 }
+post body:
 {
-    body: JSON.stringify(param),
+    body: JSON.stringify(param), // stringify param
     apikey: yourApiKey,
-    sign:  'param sign'
+    sign:  'signature you body with your apisecret '
 }
+
+yourApiKey = '178bed72cc7dcdca538b756817a87666432673af';
+yourSecret = "3e412e42957b720d155b2c8798726a0e8ed80807";
+post body:
+{
+    body: "{\"type\":0,\"amount\":\"100\",\"symbol\":\"USDT\"}",
+    apikey: "178bed72cc7dcdca538b756817a87666432673af",
+    sign:  "a8ac84f2e6c2ead3dac4e46cf9c6e01e", //signature "{\"type\":0,\"amount\":\"100\",\"symbol\":\"USDT\"}" with yourSecret
+}
+
 
 // Response success
 {
