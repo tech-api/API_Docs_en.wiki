@@ -1117,6 +1117,7 @@ Example
 ## Transaction(Needs apikey)
 ### place an order
 POST https://api.bibox.com/v1/orderpending
+POST https://api.bibox.com/v2/orderpending (recommended)
 
 
 Request parameter
@@ -1168,6 +1169,7 @@ Example
 
 ### cancel an order
 POST https://api.bibox.com/v1/orderpending
+POST https://api.bibox.com/v2/orderpending (recommended)
 
 Request parameter
 
