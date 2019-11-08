@@ -241,6 +241,33 @@ transaction records contract_detail
 ]
 ```
 
+position change records contract_deal_log
+```
+{
+    "channel":"bibox_sub_spot_ALL_ALL_login",
+    "binary":"0",
+    "data_type":1,
+    "data":{
+        "contract_deal_log":{
+            "id":"1125899906842966183", 
+            "user_id":10040000,
+            "type":"1", // 1 open orders，2 close orders，3 liquidation，4 ADL
+            "pair":"4ETH_USDT",
+            "coin_symbol":"USDT",
+            "price_open":"182.2091272149", // position open price
+            "price":"181.1900", // order open price
+            "price_deal":"181.1900", // order deal price
+            "contract":"1", // deal amount, maybe < 0
+            "profit":"0", // profit
+            "fee":"0.0011", // fee
+            "order_side":1, // 1long, 2short
+            "createdAt":1572855008209,
+            "updatedAt":1572855008209
+        }
+    }
+}
+```
+
 ## Subscribe indexMarket bibox_sub_spot_ALL_ALL_indexMarket
 
 After buliding the connection with WebSocket API, sending the data with the following format to server to subscribe data 
@@ -319,7 +346,7 @@ data  description description
      "pair_type":0,
      "area_id":15,
      "coin_symbol":"ETH", // token symbol
-     "currency_symbol":"USDT", // currency of price
+     "currency_symbol":"USDT", // currency of price，USDTFUND stands for premium index
      "last":"147.1867", // the latest price
      "high":"148.3986",
      "low":"140.4113",

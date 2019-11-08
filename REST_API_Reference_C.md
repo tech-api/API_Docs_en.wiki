@@ -1,3 +1,4 @@
+
 > Important: For full request format, please refer to [the description of API request, return format](https://github.com/Biboxcom/API_Docs_en/wiki/REST_Request_Response), the following API interface description is not full. 
 
 **Table of Contents**
@@ -15,13 +16,13 @@
   - [adjust contract leverage](#adjust-contract-leverage)
   - [adjust contract margin](#adjust-contract-margin)
   - [transfer funds from master account to contract account](#transfer-funds-from-master-account-to-contract-account)
-  - [check uncompleted orders through order number](#check-uncompleted-orders-through-order-number)
   - [check transaction records in the market](#check-transaction-records-in-the-market)
+  - [check uncompleted orders through order number](#check-uncompleted-orders-through-order-number)
   - [check personal transaction record](#check-personal-transaction-record)
   - [query order detail](#query-order-detail)
-  - [query contract value(apikey not required)](#query-contract-value-apikey-not-required)
-  - [query contract leverage info(apikey not required)](#query-contract-leverage-info-apikey-not-required)
-  - [query contract open limit once((apikey not required))](#query-contract-open-limit-once-apikey-not-required)
+  - [query contract value (apikey not required)](#query-contract-value-apikey-not-required)
+  - [query contract leverage info (apikey not required)](#query-contract-leverage-info-apikey-not-required)
+  - [query contract open limit once (apikey not required)](#query-contract-open-limit-once-apikey-not-required)
 
 
 ## contract account information (apikey required)
@@ -373,6 +374,7 @@ Request parameter
 | contract | true | string | Cont |  | 1,2, ... |
 | pair | true | string | contract symbol|  | 4BTC_USDT,4ETH_USDT, ... |
 | order_from | true | integer | 6 |  | 6 |
+| client_oid | false | Long | client order id |  | > 0 |
 
 POST request method：order/open
 
@@ -381,26 +383,9 @@ The description of return result
 {
     "result":[
         {
-            "result":{
-                "id":"569607", // order id
-                "user_id":1010101010, 
-                "coin_symbol":"USDT",
-                "pair":"4BTC_USDT", // contract symbol 
-                "order_side":1, // position side: 1long, 2short
-                "order_type":2, // 1:market price 2:limited price
-                "price":3929.97, // order price
-                "contract":1, // Cont
-                "fee_rate_maker":0, 
-                "fee_rate_taker":0, 
-                "order_from":1,
-                "status":0, // 0,1:uncompleted; 2:partly completed; 3:completed; 4: partly cancel; 5 cancel completed; 6,7 system cancel;
-                "price_deal":0, // average transaction price
-                "contract_deal":0, // number of completed orders
-                "deal_count":0,
-                "createdAt":"2019-02-20T08:53:18.439Z", // order time
-                "updatedAt":"2019-02-20T08:53:18.439Z"
-            },
-            "cmd":"order/open"
+            result: '17592186044786', // order id
+            client_oid: '123456789', // client order id
+            cmd: 'order/open',
         }
     ]
 }
@@ -418,7 +403,8 @@ example
         "order_from":1,
         "leverage":50,
         "cross_leverage": 25,
-        "order_side":1
+        "order_side":1,
+        "client_oid": '123456789',
     }
 }
 
@@ -426,26 +412,9 @@ example
 {
     "result":[
         {
-            "result":{
-                "id":"569607",
-                "user_id":1010101010,
-                "coin_symbol":"USDT",
-                "pair":"4BTC_USDT",
-                "order_side":1,
-                "order_type":2,
-                "price":3929.97,
-                "contract":1,
-                "fee_rate_maker":0,
-                "fee_rate_taker":0,
-                "order_from":1,
-                "status":0,
-                "price_deal":0,
-                "contract_deal":0,
-                "deal_count":0,
-                "createdAt":"2019-02-20T08:53:18.439Z",
-                "updatedAt":"2019-02-20T08:53:18.439Z"
-            },
-            "cmd":"order/open"
+            result: '17592186044786', // order id
+            client_oid: '123456789', // client order id
+            cmd: 'order/open',
         }
     ]
 }
@@ -464,6 +433,7 @@ Request parameter
 | price | true | string | order price |  | The numbers greater than 0|
 | contract | true | string | Cont |  | 1,2, ... |
 | pair | true | string | Contract symbol |  | 4BTC_USDT,4ETH_USDT, ... |
+| client_oid | false | Long | client order id |  | > 0 |
 
 POST request method：order/openBatch
 
@@ -472,28 +442,15 @@ The description of return result
 {
     "result":[
         {
-            "result":[
+            "result":[ 
                 {
-                   "id":"569607", // order id
-                   "user_id":1010101010, 
-                   "coin_symbol":"USDT",
-                   "pair":"4BTC_USDT", // contract symbol 
-                   "order_side":1, // position side: 1long, 2short
-                   "order_type":2, // 1:market price 2:limited price
-                   "price":3929.97, // order price
-                   "contract":1, // Cont
-                   "fee_rate_maker":0, 
-                   "fee_rate_taker":0, 
-                   "order_from":1,
-                   "status":0, // 0,1:uncompleted; 2:partly completed; 3:completed; 4: partly cancel; 5 cancel completed; 6,7 system cancel;
-                   "price_deal":0, // average transaction price
-                   "contract_deal":0, // number of completed orders
-                   "deal_count":0,
-                   "createdAt":"2019-02-20T08:53:18.439Z", // order time
-                   "updatedAt":"2019-02-20T08:53:18.439Z"
-                },
+                    code: 0, // 0 means success；non-zero means failure, code is error code
+                    id: '17592186044787', // order id
+                    msg: '',
+                    client_oid: '123456787' 
+                 },
                 ...
-            ],
+             ],
             "cmd":"order/openBatch"
         }
     ]
@@ -512,12 +469,14 @@ example
             {
                 "order_side":1,
                 "price":140,
-                "contract":1
+                "contract":1,
+                client_oid: '123456787' 
             },
             {
                 "order_side":1,
                 "price":140.5,
-                "contract":1
+                "contract":1,
+                client_oid: '123456788' 
             }
         ]
     }
@@ -528,44 +487,18 @@ example
     "result":[
         {
             "result":[
-                {
-                    "id":"574953",
-                    "user_id":1010101010,
-                    "coin_symbol":"USDT",
-                    "pair":"4ETH_USDT",
-                    "order_side":1,
-                    "order_type":2,
-                    "price":140,
-                    "contract":1,
-                    "fee_rate_maker":0,
-                    "fee_rate_taker":0,
-                    "order_from":6,
-                    "status":0,
-                    "price_deal":0,
-                    "contract_deal":0,
-                    "deal_count":0,
-                    "createdAt":"2019-02-20T09:21:00.933Z",
-                    "updatedAt":"2019-02-20T09:21:00.933Z"
-                },
-                {
-                    "id":"574954",
-                    "user_id":1010101010,
-                    "coin_symbol":"USDT",
-                    "pair":"4ETH_USDT",
-                    "order_side":1,
-                    "order_type":2,
-                    "price":140.5,
-                    "contract":1,
-                    "fee_rate_maker":0,
-                    "fee_rate_taker":0,
-                    "order_from":6,
-                    "status":0,
-                    "price_deal":0,
-                    "contract_deal":0,
-                    "deal_count":0,
-                    "createdAt":"2019-02-20T09:21:00.933Z",
-                    "updatedAt":"2019-02-20T09:21:00.933Z"
-                }
+                { 
+                    code: 0,
+                    id: '17592186044789',
+                    msg: '',
+                    client_oid: '123456787'
+                 },
+                 { 
+                    code: 0,
+                    id: '17592186044790',
+                    msg: '',
+                    client_oid: '123456788'
+                 }
             ],
             "cmd":"order/openBatch"
         }
@@ -729,19 +662,7 @@ The description of return result
 {
     "result":[
         {
-            "result":{
-                "coin_symbol":"USDT",
-                "pair":"4BTC_USDT", // Contract symbol
-                "contract":1,
-                "margin":"0.9757",
-                "profit":"-2.7687",
-                "price":"3903.0450",
-                "order_side":2,
-                "price_force":"3981.1059",
-                "leverage":40, // leverage
-                "icontract_up":0,
-                "icontract_down":0
-            },
+            "result":"success",
             "cmd":"order/changeLeverage",
             "index":13
         }
@@ -765,19 +686,7 @@ example
 {
     "result":[
         {
-            "result":{
-                "coin_symbol":"USDT",
-                "pair":"4BTC_USDT",
-                "contract":1,
-                "margin":"0.9757",
-                "profit":"-2.7687",
-                "price":"3903.0450",
-                "order_side":2,
-                "price_force":"3981.1059",
-                "leverage":40,
-                "icontract_up":0,
-                "icontract_down":0
-            },
+            "result":"success",
             "cmd":"order/changeLeverage",
             "index":13
         }
@@ -802,19 +711,7 @@ The description of return result
 {
     "result":[
         {
-            "result":{
-                "coin_symbol":"USDT",
-                "pair":"4ETH_USDT",       // contract symbol 
-                "contract":5,             // position size
-                "margin":"1.1316",        // margin
-                "profit":"-1.2912",       // Cumulative profit
-                "price":"135.8000",       // average price of opening position
-                "order_side":1,           // position side: 1long, 2short
-                "price_force":"113.8457", // forced liquidation price
-                "leverage":6,             // 0:cross-margin, others: fixed leverage
-                "icontract_up":0,         // uncompleted Cont of limit order in long position
-                "icontract_down":0        // uncompleted Cont of limit order in short position
-            },
+            "result":"success",
             "cmd":"order/changeMargin"
         }
     ]
@@ -836,19 +733,7 @@ example
 {
     "result":[
         {
-            "result":{
-                "coin_symbol":"USDT",
-                "pair":"4ETH_USDT",       // contract symbol 
-                "contract":5,             // position size
-                "margin":"1.1316",        // margin
-                "profit":"-1.2912",       // Cumulative profit
-                "price":"135.8000",       // average price of opening position
-                "order_side":1,           // position side: 1long, 2short
-                "price_force":"113.8457", // forced liquidation price
-                "leverage":6,             // 0:cross-margin, others: fixed leverage
-                "icontract_up":0,         // uncompleted Cont of limit order in long position
-                "icontract_down":0        // uncompleted Cont of limit order in short position
-            },
+            "result":"success",
             "cmd":"order/changeMargin",
             "index":13
         }
